@@ -24,7 +24,7 @@ tasks.register('assembleLegacyMenuAssets') {
             def encoded = imageParts.sort { it.name }.collect { it.getText('UTF-8').trim() }.join()
             def target = file("src/main/resources/assets/aetherium/textures/gui/menus/${imageName}")
             target.parentFile.mkdirs()
-            target.bytes = java.util.Base64.getDecoder().decode(encoded)
+            target.bytes = java.util.Base64.getMimeDecoder().decode(encoded)
             logger.lifecycle("Assembled legacy AETHERIUM texture: ${imageName}")
         }
     }
