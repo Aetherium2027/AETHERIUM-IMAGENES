@@ -36,6 +36,6 @@ public final class AetheriumImagenesClient implements ClientModInitializer {
                 }
             }
         });
-        LOGGER.info("AETHERIUM Imagenes 0.3.3 initialized. Server catalog sync registered.");
+        LOGGER.info("AETHERIUM Imagenes 0.3.4 initialized. Server catalog sync registered.");
     }
 }
