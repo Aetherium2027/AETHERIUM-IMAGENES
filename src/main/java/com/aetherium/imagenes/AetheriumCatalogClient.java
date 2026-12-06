@@ -18,6 +18,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public final class AetheriumCatalogClient {
     private static final Map<String, List<Entry>> CATALOG = new LinkedHashMap<>();
     private static final AtomicBoolean LOADED = new AtomicBoolean(false);
+    private static volatile String LAST_RESULT = "Esperando información del servidor.";
 
     private AetheriumCatalogClient() { }
 
@@ -30,7 +31,9 @@ public final class AetheriumCatalogClient {
 
     public static void request() {
         MinecraftClient client = MinecraftClient.getInstance();
-        if (client.getNetworkHandler() == null) return;
+        if (client.getNetworkHandler() == null) { LAST_RESULT = "No estás conectado a un servidor."; return; }
+        if (!ClientPlayNetworking.canSend(AetheriumCatalogPayload.ID)) { LAST_RESULT = "El servidor no tiene el canal de datos AETHERIUM activo."; return; }
+        LAST_RESULT = "Sincronizando fichas con el servidor...";
         ClientPlayNetworking.send(new AetheriumCatalogPayload("catalog.request"));
     }
 
@@ -67,7 +70,7 @@ public final class AetheriumCatalogClient {
             AetheriumImagenesClient.LOGGER.info("Received server catalog: races={}, classes={}, skills={}",
                     getItems("races").size(), getItems("classes").size(), getItems("skills").size());
         } catch (RuntimeException exception) {
-            AetheriumImagenesClient.LOGGER.error("Invalid AETHERIUM catalog response; client cache was not updated.", exception);
+            LAST_RESULT = "El servidor envió un catálogo no válido.";\n            AetheriumImagenesClient.LOGGER.error("Invalid AETHERIUM catalog response; client cache was not updated.", exception);
         }
     }
 
