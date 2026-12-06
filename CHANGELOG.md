@@ -1,10 +1,13 @@
 # Changelog
 
+## 0.3.9
+- No consume números si hay una pantalla abierta, no existe jugador o el canal AETHERIUM no está disponible.
+- Mantiene el gesto acordado: mantener primero clic izquierdo y después pulsar 1–8.
+- Los números solos siguen seleccionando la barra rápida vanilla.
+
 ## 0.3.8
-- Corrige la documentación para reflejar el gesto acordado: mantener primero el clic izquierdo y después pulsar 1–8.
-- Aclara que los números solos siguen seleccionando la barra rápida vanilla.
-- Documenta el enrutamiento `skillbar.cast:<slot>` hacia Skill-Forge y su validación del lado servidor.
-- Corrige la descripción de inicialización para mostrar la versión real del mod.
+- Corrige la documentación del gesto y el contrato del canal de habilidades.
+- Sincroniza el mensaje de inicialización con la versión del artefacto.
 
 ## 0.3.7
 - Intercepta el número después de mantener el clic izquierdo, antes de que vanilla cambie la barra rápida.
