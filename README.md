@@ -4,7 +4,7 @@ Mod Fabric cliente 1.21.4 / Java 21 para el catálogo visual: iconos originales,
 
 Cada raza, clase, habilidad, rango, divinidad, facción, criatura, montura y profesión tendrá identidad gráfica propia. PNG transparente con variantes normal, hover, seleccionado, bloqueado y desactivado. No usar objetos vanilla como sustitutos de logotipos.
 
-Versión actual: `0.3.6`.
+Versión actual: `0.3.7`.
 
 **Uso de habilidades:** mantener presionado el número de la ranura (1–8) y hacer clic izquierdo. Ejemplo: `4 + clic izquierdo` activa el espacio 4. Un toque rápido del número sigue seleccionando la ranura vanilla normalmente; al mantenerlo para lanzar una habilidad, el mod restaura la ranura anterior y cancela el ataque vanilla para que no golpees ni rompas bloques accidentalmente.
 
