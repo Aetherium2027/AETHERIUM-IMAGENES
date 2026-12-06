@@ -37,10 +37,30 @@ public final class AetheriumCatalogClient {
         ClientPlayNetworking.send(new AetheriumCatalogPayload("catalog.request"));
     }
 
+    public static void requestSelection(String category, String id) {
+        if (!List.of("races", "classes", "skills").contains(category) || id == null || id.isBlank()) return;
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client.getNetworkHandler() == null || !ClientPlayNetworking.canSend(AetheriumCatalogPayload.ID)) {
+            LAST_RESULT = "No hay conexión con el servidor para solicitar la selección.";
+            return;
+        }
+        LAST_RESULT = "Solicitud enviada; esperando validación del servidor...";
+        ClientPlayNetworking.send(new AetheriumCatalogPayload("catalog.select:" + category + ":" + id));
+    }
+
+    public static String lastResult() {
+        return LAST_RESULT;
+    }
+
     private static void accept(String json) {
         try {
             JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-            if (!"catalog.data".equals(string(root, "type"))) return;
+            String type = string(root, "type");
+            if ("catalog.result".equals(type)) {
+                LAST_RESULT = string(root, "message");
+                return;
+            }
+            if (!"catalog.data".equals(type)) return;
             JsonObject categories = root.getAsJsonObject("categories");
             if (categories == null) return;
             synchronized (CATALOG) {
@@ -67,6 +87,7 @@ public final class AetheriumCatalogClient {
                 }
             }
             LOADED.set(true);
+            LAST_RESULT = "Catálogos sincronizados desde el servidor.";
             AetheriumImagenesClient.LOGGER.info("Received server catalog: races={}, classes={}, skills={}",
                     getItems("races").size(), getItems("classes").size(), getItems("skills").size());
         } catch (RuntimeException exception) {
