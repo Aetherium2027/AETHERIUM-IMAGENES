@@ -111,6 +111,28 @@ public final class AetheriumFullScreen extends Screen {
             int by = y + 148 + (i / 3) * (cardH + 16);
             drawButton(context, bx, by, cardW, cardH, sigils[i] + "   " + cards[i], false, mx, my);
         }
+
+        context.drawTextWithShadow(textRenderer, Text.literal("ESTILOS GRÁFICOS REUTILIZADOS"), x + 24, y + 344, GOLD);
+        String[] styleNames = {"Celestial", "Oriental", "Coreano", "Abismal", "Europeo", "Japonés"};
+        String[] textureNames = {"celestial_integrado.png", "chino_integrado.png", "coreano_integrado.png",
+                "demoniaco_integrado.png", "europeo_integrado.png", "japones_integrado.png"};
+        int[] textureWidths = {1747, 1738, 1532, 1660, 1606, 1734};
+        int[] textureHeights = {1616, 1598, 1414, 1536, 1472, 1570};
+        int previewW = Math.max(76, Math.min(136, (w - 72) / 3));
+        int previewH = 76;
+        for (int i = 0; i < styleNames.length; i++) {
+            int bx = x + 24 + (i % 3) * (previewW + 12);
+            int by = y + 366 + (i / 3) * 104;
+            Identifier texture = Identifier.of("aetherium", "textures/gui/menus/" + textureNames[i]);
+            var resource = client == null ? java.util.Optional.<net.minecraft.resource.Resource>empty()
+                    : client.getResourceManager().getResource(texture);
+            if (resource.isPresent()) {
+                context.drawTexture(RenderLayer::getGuiTextured, texture, bx, by, 0, 0,
+                        previewW, previewH, textureWidths[i], textureHeights[i], 0xFFFFFFFF);
+                context.drawBorder(bx, by, previewW, previewH, GOLD);
+                context.drawTextWithShadow(textRenderer, Text.literal(styleNames[i]), bx, by + previewH + 4, MUTED);
+            }
+        }
     }
 
     private void renderCatalog(DrawContext context, int x, int y, int w, int h, int mx, int my) {
