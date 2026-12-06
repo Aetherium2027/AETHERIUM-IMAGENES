@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.3.6
+## 0.3.7
+- Corrects the skill gesture order: hold left mouse first, then press a number (1–8).
+- Intercepts the number-key event before vanilla hotbar selection, so the held weapon/tool remains selected.
+- Sends the requested slot through the existing AETHERIUM data channel; server-side Skill-Forge validates the cast.
+- Suppresses repeated vanilla attacks after the skill combo is detected while the left mouse remains held.
+- Removes the old number-first gesture.
+
+
 - Replaces immediate 1–8 skill hotkeys with hold-number + left-click casting (e.g. 4 + left-click casts slot 4).
 - Intercepts the vanilla left-click attack only when a number key is held; normal left-click behavior remains unchanged otherwise.
 - Restores the previously selected hotbar slot while a number key is held, so the skill gesture does not leave the vanilla hotbar switched.
