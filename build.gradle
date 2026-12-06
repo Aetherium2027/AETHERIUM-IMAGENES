@@ -11,3 +11,22 @@ dependencies {
 }
 processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand(version: project.version) } }
 java { toolchain { languageVersion = JavaLanguageVersion.of(21) }; withSourcesJar() }
+
+tasks.register('assembleLegacyMenuAssets') {
+    inputs.dir('src/main/legacy-assets/chunks')
+    outputs.dir('src/main/resources/assets/aetherium/textures/gui/menus')
+    doLast {
+        def chunkRoot = file('src/main/legacy-assets/chunks')
+        if (!chunkRoot.exists()) return
+        def parts = chunkRoot.listFiles()?.findAll { it.name.contains('.b64.') } ?: []
+        def groups = parts.groupBy { it.name.substring(0, it.name.indexOf('.b64.')) }
+        groups.each { imageName, imageParts ->
+            def encoded = imageParts.sort { it.name }.collect { it.getText('UTF-8').trim() }.join()
+            def target = file("src/main/resources/assets/aetherium/textures/gui/menus/${imageName}")
+            target.parentFile.mkdirs()
+            target.bytes = java.util.Base64.getDecoder().decode(encoded)
+            logger.lifecycle("Assembled legacy AETHERIUM texture: ${imageName}")
+        }
+    }
+}
+tasks.named('processResources') { dependsOn(tasks.named('assembleLegacyMenuAssets')) }
