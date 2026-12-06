@@ -36,6 +36,6 @@ public final class AetheriumImagenesClient implements ClientModInitializer {
                 }
             }
         });
-        LOGGER.info("AETHERIUM Imagenes 0.1.0 initialized. Shortcut fallback active only without AETHERIUM-GUI-MOD.");
+        LOGGER.info("AETHERIUM Imagenes 0.1.1 initialized. Shortcut fallback active only without AETHERIUM-GUI-MOD.");
     }
 }
