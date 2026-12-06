@@ -17,7 +17,7 @@ public final class AetheriumImagenesClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        // AETHERIUM-GUI-MOD owns the A+E shortcut when installed; keep this as a fallback.
+        AetheriumCatalogClient.registerNetworking();
         if (!FabricLoader.getInstance().isModLoaded("aetherium_gui_mod")) {
             openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                     "key.aetherium_imagenes.open_menu",
@@ -33,9 +33,10 @@ public final class AetheriumImagenesClient implements ClientModInitializer {
                 boolean aHeld = GLFW.glfwGetKey(client.getWindow().getHandle(), GLFW.GLFW_KEY_A) == GLFW.GLFW_PRESS;
                 if (aHeld && client.currentScreen == null) {
                     client.setScreen(new AetheriumFullScreen());
+                    AetheriumCatalogClient.request();
                 }
             }
         });
-        LOGGER.info("AETHERIUM Imagenes 0.1.1 initialized. Shortcut fallback active only without AETHERIUM-GUI-MOD.");
+        LOGGER.info("AETHERIUM Imagenes 0.2.0 initialized. Server catalog sync registered.");
     }
 }
