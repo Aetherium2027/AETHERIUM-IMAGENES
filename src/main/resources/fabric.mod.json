@@ -12,6 +12,10 @@
   "mixins": [
     "aetherium_imagenes.mixins.json"
   ],
+  "suggests": {
+    "aetherium_pack": "*",
+    "aetherium_gui_mod": "*"
+  },
   "depends": {
     "fabricloader": ">=0.16.10",
     "minecraft": "~1.21.4",
