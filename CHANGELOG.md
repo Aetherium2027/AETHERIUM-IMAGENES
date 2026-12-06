@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.4
+- Conserva la pantalla anterior al abrir IMAGENES desde GUI-MOD.
+- ESC y el botón Cerrar regresan al menú anterior en lugar de expulsar al jugador directamente al juego.
+- Mantiene constructores anteriores para apertura independiente.
+
 ## 0.3.3
 - Lee el booleano `accepted` de `catalog.result` enviado por CONTROLGUI.
 - Distingue visualmente las elecciones confirmadas (verde), rechazadas (rojo) y pendientes (tono neutro).
