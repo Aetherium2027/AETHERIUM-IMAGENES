@@ -52,7 +52,7 @@ public final class AetheriumFullScreen extends Screen {
         context.fill(0, 57, w, 59, 0xFFE8C77A);
         context.drawTextWithShadow(textRenderer, Text.literal("✦ AETHERIUM"), 24, 20, GOLD);
         context.drawTextWithShadow(textRenderer, Text.literal("Más allá del cielo, incluso los dioses caen"), 170, 22, MUTED);
-        context.drawTextWithShadow(textRenderer, Text.literal("INTERFAZ  0.2.0"), w - 132, 22, GOLD);
+        context.drawTextWithShadow(textRenderer, Text.literal("INTERFAZ  0.2.2"), w - 132, 22, GOLD);
 
         int railW = 172;
         context.fill(0, 59, railW, h - 34, 0xF0101221);
@@ -116,8 +116,8 @@ public final class AetheriumFullScreen extends Screen {
         String[] styleNames = {"Celestial", "Oriental", "Coreano", "Abismal", "Europeo", "Japonés"};
         String[] textureNames = {"celestial_integrado.png", "chino_integrado.png", "coreano_integrado.png",
                 "demoniaco_integrado.png", "europeo_integrado.png", "japones_integrado.png"};
-        int[] textureWidths = {1747, 1738, 1532, 1660, 1606, 1734};
-        int[] textureHeights = {1616, 1598, 1414, 1536, 1472, 1570};
+        int[] textureWidths = {1747, 1732, 1532, 1646, 1606, 1811};
+        int[] textureHeights = {1616, 1625, 1414, 1545, 1472, 1663};
         int previewW = Math.max(76, Math.min(136, (w - 72) / 3));
         int previewH = 76;
         for (int i = 0; i < styleNames.length; i++) {
