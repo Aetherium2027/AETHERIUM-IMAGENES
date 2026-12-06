@@ -30,3 +30,4 @@ tasks.register('assembleLegacyMenuAssets') {
     }
 }
 tasks.named('processResources') { dependsOn(tasks.named('assembleLegacyMenuAssets')) }
+tasks.named('sourcesJar') { dependsOn(tasks.named('assembleLegacyMenuAssets')) }
