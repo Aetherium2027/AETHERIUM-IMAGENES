@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.3
+- Lee el booleano `accepted` de `catalog.result` enviado por CONTROLGUI.
+- Distingue visualmente las elecciones confirmadas (verde), rechazadas (rojo) y pendientes (tono neutro).
+- Mantiene el mensaje del servidor como fuente de verdad; no muestra éxito antes de recibir confirmación.
+
 ## 0.3.2
 - Descarga el catálogo del servidor por páginas de cuatro fichas para respetar el límite del payload.
 - Acumula todas las páginas de Razas, Clases y Habilidades antes de marcar la sincronización como completa.
