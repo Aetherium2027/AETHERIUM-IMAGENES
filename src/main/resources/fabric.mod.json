@@ -1,0 +1,6 @@
+{
+ "schemaVersion":1,"id":"aetherium_imagenes","version":"${version}","name":"AETHERIUM Imagenes",
+ "description":"Client-side menu navigation and custom AETHERIUM interface foundation.","authors":["Aetherium2027"],"environment":"client",
+ "entrypoints":{"client":["com.aetherium.imagenes.AetheriumImagenesClient"]},
+ "depends":{"fabricloader":">=0.16.10","minecraft":"~1.21.4","java":">=21","fabric-api":"*"}
+}
