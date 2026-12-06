@@ -26,7 +26,7 @@ public final class SkillSlotInput {
             }
         }
 
-        int selected = client.player.getInventory().getSelectedSlot();
+        int selected = client.player.getInventory().selectedSlot;
         if (!initialized) {
             lastStableSlot = selected;
             initialized = true;
