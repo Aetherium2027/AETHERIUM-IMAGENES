@@ -27,3 +27,8 @@
 - Imported all six legacy menu-background textures and their original style manifests from the previous IMAGENES project.
 - Added a Gradle asset assembly task for the large legacy PNG files, avoiding binary corruption in repository transfers.
 - Preserved the original manifest opacity value of 255/255 (100%).
+
+
+## 0.2.2
+- Fixed legacy Base64 texture reconstruction to accept the original wrapped Base64 lines.
+- Corrected the six imported style preview dimensions from their source manifests.
