@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.2
+- Descarga el catálogo del servidor por páginas de cuatro fichas para respetar el límite del payload.
+- Acumula todas las páginas de Razas, Clases y Habilidades antes de marcar la sincronización como completa.
+- Muestra todos los campos disponibles y solicita la selección al servidor sin fingir que se aplicó.
+
+# Changelog
+
 ## 0.3.1
 - Corrige la integración de solicitudes de catálogo y resultados de selección.
 - Mantiene los datos del catálogo bajo autoridad del servidor.
