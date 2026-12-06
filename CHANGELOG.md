@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.10
+- Corrige el puente de renderizado PACK: un botón dibujado correctamente no activa un segundo dibujo de fallback cuando no está bajo el cursor.
+- Sincroniza el rótulo visible de interfaz con la versión 0.3.10.
+- Declara PACK y GUI-MOD como integraciones opcionales en los metadatos Fabric.
+
 ## 0.3.9
 - No consume números si hay una pantalla abierta, no existe jugador o el canal AETHERIUM no está disponible.
 - Mantiene el gesto acordado: mantener primero clic izquierdo y después pulsar 1–8.
