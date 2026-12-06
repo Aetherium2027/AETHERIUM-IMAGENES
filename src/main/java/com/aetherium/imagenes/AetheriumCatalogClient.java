@@ -81,7 +81,7 @@ public final class AetheriumCatalogClient {
         try {
             JsonObject root = JsonParser.parseString(json).getAsJsonObject();
             String type = string(root, "type");
-            if ("catalog.result".equals(type)) {
+            if ("catalog.result".equals(type) || "skillbar.result".equals(type)) {
                 LAST_SELECTION_ACCEPTED = root.has("accepted") ? root.get("accepted").getAsBoolean() : null;
                 LAST_RESULT = string(root, "message");
                 return;
