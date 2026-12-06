@@ -21,6 +21,7 @@ public final class AetheriumCatalogClient {
     private static final Map<String, List<Entry>> CATALOG = new LinkedHashMap<>();
     private static final AtomicBoolean LOADED = new AtomicBoolean(false);
     private static volatile String LAST_RESULT = "Esperando información del servidor.";
+    private static volatile Boolean LAST_SELECTION_ACCEPTED;
     private static final Set<String> COMPLETE = ConcurrentHashMap.newKeySet();
 
     private AetheriumCatalogClient() { }
@@ -59,6 +60,7 @@ public final class AetheriumCatalogClient {
             LAST_RESULT = "No hay conexión con el servidor para solicitar la selección.";
             return;
         }
+        LAST_SELECTION_ACCEPTED = null;
         LAST_RESULT = "Solicitud enviada; esperando validación del servidor...";
         ClientPlayNetworking.send(new AetheriumCatalogPayload("catalog.select:" + category + ":" + id));
     }
@@ -67,11 +69,19 @@ public final class AetheriumCatalogClient {
         return LAST_RESULT;
     }
 
+    /** Color-coded feedback: green accepted, red rejected, muted while pending. */
+    public static int lastResultColor() {
+        if (Boolean.TRUE.equals(LAST_SELECTION_ACCEPTED)) return 0xFF9BE3AD;
+        if (Boolean.FALSE.equals(LAST_SELECTION_ACCEPTED)) return 0xFFFFA0A0;
+        return 0xFFB8B3C8;
+    }
+
     private static void accept(String json) {
         try {
             JsonObject root = JsonParser.parseString(json).getAsJsonObject();
             String type = string(root, "type");
             if ("catalog.result".equals(type)) {
+                LAST_SELECTION_ACCEPTED = root.has("accepted") ? root.get("accepted").getAsBoolean() : null;
                 LAST_RESULT = string(root, "message");
                 return;
             }
@@ -113,6 +123,7 @@ public final class AetheriumCatalogClient {
                 }
             }
         } catch (RuntimeException exception) {
+            LAST_SELECTION_ACCEPTED = false;
             LAST_RESULT = "El servidor envió una página de catálogo no válida.";
             AetheriumImagenesClient.LOGGER.error("Invalid AETHERIUM catalog page; client cache was not updated.", exception);
         }
