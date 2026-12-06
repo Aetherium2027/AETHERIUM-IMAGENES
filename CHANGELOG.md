@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1
+- Corrige la integración de solicitudes de catálogo y resultados de selección.
+- Mantiene los datos del catálogo bajo autoridad del servidor.
+- Las fichas muestran atributos, ventajas, desventajas, habilidades, requisitos y evoluciones.
+- La solicitud de selección recibe una respuesta explícita del servidor; no confirma una elección de juego todavía no conectada.
+
+# Changelog
+
 ## 0.3.0
 - Conecta las fichas de Razas, Clases y Habilidades con el catálogo autoritativo del servidor por `aetherium:data`.
 - Muestra datos reales de descripción, historia, atributos, ventajas, desventajas, habilidades, requisitos y evoluciones.
