@@ -89,7 +89,7 @@ public final class AetheriumFullScreen extends Screen {
         context.drawTextWithShadow(textRenderer, Text.literal("Divinidad  —"), sideX + 16, panelY + 120, MUTED);
         context.fill(sideX + 16, panelY + 154, w - 34, panelY + 155, 0x557E79B8);
         context.drawTextWithShadow(textRenderer, Text.literal("ESTADO"), sideX + 16, panelY + 170, GOLD);
-        drawWrapped(context, notice, sideX + 16, panelY + 192, 190, MUTED);
+        drawWrapped(context, AetheriumCatalogClient.lastResult(), sideX + 16, panelY + 192, 190, MUTED);
         drawButton(context, sideX + 16, panelY + panelH - 58, 190, 38, "Cerrar interfaz", false, mouseX, mouseY);
 
         context.fill(0, h - 34, w, h, 0xFF111322);
@@ -170,25 +170,28 @@ public final class AetheriumFullScreen extends Screen {
         drawWrapped(context, selected.description().isBlank() ? "Sin descripción configurada." : selected.description(),
                 textX, detailY + 36, textW, 0xFFFFFFFF);
         int lineY = detailY + 68;
-        if (!selected.lore().isBlank()) {
-            drawWrapped(context, selected.lore(), textX, lineY, textW, MUTED);
-            lineY += 30;
-        }
-        if (!selected.attributes().isEmpty()) {
+        if (!selected.lore().isBlank()) lineY = drawWrapped(context, selected.lore(), textX, lineY, textW, MUTED) + 3;
+        if (!selected.attributes().isEmpty() && lineY < bottom - 48) {
             context.drawTextWithShadow(textRenderer, Text.literal("ATRIBUTOS"), textX, lineY, GOLD);
             lineY += 14;
             for (Map.Entry<String, String> stat : selected.attributes().entrySet()) {
-                if (lineY > bottom - 44) break;
+                if (lineY > bottom - 52) break;
                 context.drawTextWithShadow(textRenderer, Text.literal(stat.getKey() + ": " + stat.getValue()), textX, lineY, 0xFFE7E1EF);
                 lineY += 13;
             }
         }
-        if (!selected.advantages().isEmpty() && lineY < bottom - 30) {
-            drawWrapped(context, "Ventajas: " + String.join(", ", selected.advantages()), textX, lineY, textW, 0xFFBCE4C7);
-            lineY += 22;
-        }
-        if (!selected.requirements().isEmpty() && lineY < bottom - 20) {
-            drawWrapped(context, "Requisitos: " + String.join(", ", selected.requirements()), textX, lineY, textW, MUTED);
+        if (!selected.advantages().isEmpty() && lineY < bottom - 42)
+            lineY = drawWrapped(context, "Ventajas: " + String.join(", ", selected.advantages()), textX, lineY, textW, 0xFFBCE4C7) + 2;
+        if (!selected.disadvantages().isEmpty() && lineY < bottom - 42)
+            lineY = drawWrapped(context, "Desventajas: " + String.join(", ", selected.disadvantages()), textX, lineY, textW, 0xFFFFB8B8) + 2;
+        if (!selected.abilities().isEmpty() && lineY < bottom - 42)
+            lineY = drawWrapped(context, "Habilidades: " + String.join(", ", selected.abilities()), textX, lineY, textW, 0xFFE7D7FF) + 2;
+        if (!selected.requirements().isEmpty() && lineY < bottom - 42)
+            lineY = drawWrapped(context, "Requisitos: " + String.join(", ", selected.requirements()), textX, lineY, textW, MUTED) + 2;
+        if (!selected.evolutions().isEmpty() && lineY < bottom - 42)
+            drawWrapped(context, "Evoluciones: " + String.join(", ", selected.evolutions()), textX, lineY, textW, GOLD);
+        if (!selectedId.isBlank()) {
+            drawButton(context, x + w - 184, bottom - 38, 146, 30, "Solicitar selección", false, mx, my);
         }
         if (items.size() > 8) {
             context.drawTextWithShadow(textRenderer, Text.literal("Rueda del ratón: recorrer fichas (" + (start + 1) + "-" + end + " / " + items.size() + ")"),
@@ -238,7 +241,7 @@ public final class AetheriumFullScreen extends Screen {
         c.drawTextWithShadow(textRenderer, Text.literal(label), x + 12, y + h / 2 - 4, active || hover ? GOLD : 0xFFE2DEEA);
     }
 
-    private void drawWrapped(DrawContext c, String value, int x, int y, int maxWidth, int color) {
+    private int drawWrapped(DrawContext c, String value, int x, int y, int maxWidth, int color) {
         StringBuilder line = new StringBuilder();
         int lineY = y;
         for (String word : value.split(" ")) {
@@ -249,7 +252,11 @@ public final class AetheriumFullScreen extends Screen {
                 line = new StringBuilder(word);
             } else line = new StringBuilder(candidate);
         }
-        if (!line.isEmpty()) c.drawTextWithShadow(textRenderer, Text.literal(line.toString()), x, lineY, color);
+        if (!line.isEmpty()) {
+            c.drawTextWithShadow(textRenderer, Text.literal(line.toString()), x, lineY, color);
+            lineY += 13;
+        }
+        return lineY;
     }
 
     private boolean isCatalogSection() {
@@ -304,6 +311,14 @@ public final class AetheriumFullScreen extends Screen {
                         notice = "Ficha recibida del servidor: " + items.get(i).name();
                         return true;
                     }
+                }
+                int detailY = 82 + 76 + ((end - start + 1) / 2) * (cardH + 9) + 10;
+                int bottom = 82 + (height - 132) - 18;
+                if (!selectedId.isBlank() && inside(mouseX, mouseY, railW + 22 + contentW - 184,
+                        bottom - 38, 146, 30)) {
+                    AetheriumCatalogClient.requestSelection(categoryKey(), selectedId);
+                    notice = "Solicitud enviada: " + selectedId;
+                    return true;
                 }
             } else {
                 String[] cards = {"Razas", "Clases", "Habilidades", "Misiones", "Facciones", "Mundo"};
