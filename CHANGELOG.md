@@ -7,3 +7,7 @@
 - Catálogos iniciales de razas, clases y habilidades con selección.
 - Atajo A+E para abrir y ESC para cerrar.
 - Datos de juego reales y comunicación servidor-cliente pendientes.
+
+## 0.1.1
+- The A+E shortcut now yields to AETHERIUM-GUI-MOD when the integrator is installed.
+- Retained the standalone shortcut as a fallback when the integrator is absent.
