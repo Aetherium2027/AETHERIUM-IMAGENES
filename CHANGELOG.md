@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.11
+- Lee respuestas `skillbar.result` para mostrar errores de enrutamiento enviados por CONTROLGUI.
+
 ## 0.3.10
 - Corrige el puente de renderizado PACK: un botón dibujado correctamente no activa un segundo dibujo de fallback cuando no está bajo el cursor.
 - Sincroniza el rótulo visible de interfaz con la versión 0.3.10.
