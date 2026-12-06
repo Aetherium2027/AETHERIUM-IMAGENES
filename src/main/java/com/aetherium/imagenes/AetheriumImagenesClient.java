@@ -33,7 +33,6 @@ public final class AetheriumImagenesClient implements ClientModInitializer {
                 boolean aHeld = GLFW.glfwGetKey(client.getWindow().getHandle(), GLFW.GLFW_KEY_A) == GLFW.GLFW_PRESS;
                 if (aHeld && client.currentScreen == null) {
                     client.setScreen(new AetheriumFullScreen());
-                    AetheriumCatalogClient.request();
                 }
             }
         });
