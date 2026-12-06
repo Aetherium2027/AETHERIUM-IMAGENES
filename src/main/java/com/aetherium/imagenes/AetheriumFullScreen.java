@@ -52,7 +52,7 @@ public final class AetheriumFullScreen extends Screen {
         context.fill(0, 57, w, 59, 0xFFE8C77A);
         context.drawTextWithShadow(textRenderer, Text.literal("✦ AETHERIUM"), 24, 20, GOLD);
         context.drawTextWithShadow(textRenderer, Text.literal("Más allá del cielo, incluso los dioses caen"), 170, 22, MUTED);
-        context.drawTextWithShadow(textRenderer, Text.literal("INTERFAZ  0.3.2"), w - 132, 22, GOLD);
+        context.drawTextWithShadow(textRenderer, Text.literal("INTERFAZ  0.3.3"), w - 132, 22, GOLD);
 
         int railW = 172;
         context.fill(0, 59, railW, h - 34, 0xF0101221);
@@ -89,7 +89,7 @@ public final class AetheriumFullScreen extends Screen {
         context.drawTextWithShadow(textRenderer, Text.literal("Divinidad  —"), sideX + 16, panelY + 120, MUTED);
         context.fill(sideX + 16, panelY + 154, w - 34, panelY + 155, 0x557E79B8);
         context.drawTextWithShadow(textRenderer, Text.literal("ESTADO"), sideX + 16, panelY + 170, GOLD);
-        drawWrapped(context, AetheriumCatalogClient.lastResult(), sideX + 16, panelY + 192, 190, MUTED);
+        drawWrapped(context, AetheriumCatalogClient.lastResult(), sideX + 16, panelY + 192, 190, AetheriumCatalogClient.lastResultColor());
         drawButton(context, sideX + 16, panelY + panelH - 58, 190, 38, "Cerrar interfaz", false, mouseX, mouseY);
 
         context.fill(0, h - 34, w, h, 0xFF111322);
