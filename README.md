@@ -4,7 +4,9 @@ Mod Fabric cliente 1.21.4 / Java 21 para el catálogo visual: iconos originales,
 
 Cada raza, clase, habilidad, rango, divinidad, facción, criatura, montura y profesión tendrá identidad gráfica propia. PNG transparente con variantes normal, hover, seleccionado, bloqueado y desactivado. No usar objetos vanilla como sustitutos de logotipos.
 
-Versión actual: `0.3.9`.
+Versión actual: `0.3.10`.
+
+El adaptador PACK considera exitoso cualquier dibujo completado, tanto en estado normal como hover; así evita superponer un segundo botón de fallback.
 
 **Uso de habilidades:** mantener presionado primero el clic izquierdo y, sin soltarlo, pulsar un número del 1 al 8. Ejemplo: mantener clic izquierdo + pulsar `4` solicita la habilidad del espacio 4. El número se intercepta antes de que Minecraft cambie la barra rápida; un número pulsado sin mantener el clic izquierdo conserva el comportamiento vanilla. En menús, pantallas de título o sin conexión al canal AETHERIUM, las teclas numéricas no se interceptan.
 
