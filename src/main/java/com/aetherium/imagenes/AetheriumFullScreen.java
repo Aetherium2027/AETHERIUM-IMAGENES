@@ -66,8 +66,10 @@ public final class AetheriumFullScreen extends Screen {
         int contentW = w - contentX - 270;
         int panelY = 82;
         int panelH = h - 132;
-        context.fill(contentX, panelY, contentX + contentW, panelY + panelH, PANEL);
-        context.fill(contentX, panelY, contentX + contentW, panelY + 2, 0xFF9A8051);
+        if (!AetheriumPackAdapter.tryPanel(context, contentX, panelY, contentW, panelH)) {
+            context.fill(contentX, panelY, contentX + contentW, panelY + panelH, PANEL);
+            context.fill(contentX, panelY, contentX + contentW, panelY + 2, 0xFF9A8051);
+        }
         context.drawTextWithShadow(textRenderer, Text.literal(section.toUpperCase()), contentX + 22, panelY + 18, GOLD);
         context.drawTextWithShadow(textRenderer, Text.literal(sectionSubtitle()), contentX + 22, panelY + 38, MUTED);
 
@@ -78,8 +80,10 @@ public final class AetheriumFullScreen extends Screen {
         }
 
         int sideX = w - 244;
-        context.fill(sideX, panelY, w - 18, panelY + panelH, PANEL_ALT);
-        context.fill(sideX, panelY, sideX + 2, panelY + panelH, 0xFF9A8051);
+        if (!AetheriumPackAdapter.tryPanel(context, sideX, panelY, w - 18 - sideX, panelH)) {
+            context.fill(sideX, panelY, w - 18, panelY + panelH, PANEL_ALT);
+            context.fill(sideX, panelY, sideX + 2, panelY + panelH, 0xFF9A8051);
+        }
         context.drawTextWithShadow(textRenderer, Text.literal("CRÓNICA DEL VIAJERO"), sideX + 16, panelY + 18, GOLD);
         context.drawTextWithShadow(textRenderer, Text.literal("Nivel  1"), sideX + 16, panelY + 54, 0xFFFFFFFF);
         context.drawTextWithShadow(textRenderer, Text.literal("Raza  —"), sideX + 16, panelY + 76, MUTED);
@@ -133,6 +137,8 @@ public final class AetheriumFullScreen extends Screen {
     }
 
     private void drawButton(DrawContext c, int x, int y, int w, int h, String label, boolean active, int mx, int my) {
+        if (AetheriumPackAdapter.tryButton(c, textRenderer, x, y, w, h,
+                Text.literal(label), active, mx, my)) return;
         boolean hover = mx >= x && mx <= x + w && my >= y && my <= y + h;
         int fill = active ? 0xFF40334E : hover ? 0xFF39334A : 0xFF202236;
         int edge = active || hover ? 0xFFE8C77A : 0xFF5B536B;
