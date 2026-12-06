@@ -21,3 +21,9 @@
 - Removed the design assumption that local placeholder entries are real game data.
 - Imported two legacy menu backgrounds (Korean and European styles) with their original 100% opacity manifests.
 - Profile artwork must be drawn at 95–100% opacity; no translucent character art.
+
+
+## 0.2.1
+- Imported all six legacy menu-background textures and their original style manifests from the previous IMAGENES project.
+- Added a Gradle asset assembly task for the large legacy PNG files, avoiding binary corruption in repository transfers.
+- Preserved the original manifest opacity value of 255/255 (100%).
