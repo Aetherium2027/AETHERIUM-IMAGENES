@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0
+- Conecta las fichas de Razas, Clases y Habilidades con el catálogo autoritativo del servidor por `aetherium:data`.
+- Muestra datos reales de descripción, historia, atributos, ventajas, desventajas, habilidades, requisitos y evoluciones.
+- Añade solicitud de selección validada por el servidor; no simula una selección de juego si falta el módulo de progresión.
+- Reutiliza las seis ilustraciones de interfaz del antiguo `mod-client-menus_imagenes`.
+- Las ilustraciones de perfil se dibujan con alfa mínimo `0xF2` (95%); los fondos heredados se muestran al 100%.
+- No inventa retratos individuales cuando el campo `image` no está configurado.
+
+# Changelog
+
 ## 0.1.0
 - Base Fabric para Minecraft 1.21.4 y Java 21.
 - Primera pantalla AETHERIUM a pantalla completa.
