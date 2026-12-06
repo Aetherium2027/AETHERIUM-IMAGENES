@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.5
+- Registers eight configurable, unbound-by-default client keybindings for Skill-Forge slots 1–8.
+- Sends only `skillbar.cast:<slot>` over the existing AETHERIUM data channel; server-side CONTROLGUI and Skill-Forge validate the slot and skill.
+- Hotkeys are active only while no screen is open and can be assigned in Minecraft Controls.
+
 ## 0.3.4
 - Conserva la pantalla anterior al abrir IMAGENES desde GUI-MOD.
 - ESC y el botón Cerrar regresan al menú anterior en lugar de expulsar al jugador directamente al juego.
