@@ -17,11 +17,21 @@ public final class SkillSlotInput {
 
     /** Called from Keyboard.onKey before vanilla key bindings process the event. */
     public static boolean captureNumberKey(long window, int key, int action) {
-        if (action != GLFW.GLFW_PRESS
-                || GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_LEFT) != GLFW.GLFW_PRESS
-                || key < GLFW.GLFW_KEY_1 || key > GLFW.GLFW_KEY_8) {
+        if (action != GLFW.GLFW_PRESS || key < GLFW.GLFW_KEY_1 || key > GLFW.GLFW_KEY_8) {
             return false;
         }
+
+        MinecraftClient client = MinecraftClient.getInstance();
+        // Do not consume number keys in menus, title screens, or without the AETHERIUM server channel.
+        if (client.player == null || client.currentScreen != null
+                || !ClientPlayNetworking.canSend(AetheriumCatalogPayload.ID)) {
+            return false;
+        }
+
+        if (GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_LEFT) != GLFW.GLFW_PRESS) {
+            return false;
+        }
+
         pendingSlot = key - GLFW.GLFW_KEY_1 + 1;
         skillGestureActive = true;
         return true;
