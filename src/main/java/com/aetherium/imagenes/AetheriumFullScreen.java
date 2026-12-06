@@ -19,17 +19,23 @@ public final class AetheriumFullScreen extends Screen {
     private static final List<String> SECTIONS = List.of(
             "Inicio", "Razas", "Clases", "Habilidades", "Misiones", "Facciones", "Mundo", "Perfil"
     );
+    private final Screen parent;
     private String section;
     private String selectedId = "";
     private String notice = "Esperando información del servidor.";
     private int catalogScroll;
 
     public AetheriumFullScreen() {
-        this("Inicio");
+        this(null, "Inicio");
     }
 
     public AetheriumFullScreen(String initialSection) {
+        this(null, initialSection);
+    }
+
+    public AetheriumFullScreen(Screen parent, String initialSection) {
         super(Text.literal("AETHERIUM"));
+        this.parent = parent;
         this.section = initialSection == null ? "Inicio" : initialSection;
     }
 
@@ -52,7 +58,7 @@ public final class AetheriumFullScreen extends Screen {
         context.fill(0, 57, w, 59, 0xFFE8C77A);
         context.drawTextWithShadow(textRenderer, Text.literal("✦ AETHERIUM"), 24, 20, GOLD);
         context.drawTextWithShadow(textRenderer, Text.literal("Más allá del cielo, incluso los dioses caen"), 170, 22, MUTED);
-        context.drawTextWithShadow(textRenderer, Text.literal("INTERFAZ  0.3.3"), w - 132, 22, GOLD);
+        context.drawTextWithShadow(textRenderer, Text.literal("INTERFAZ  0.3.4"), w - 132, 22, GOLD);
 
         int railW = 172;
         context.fill(0, 59, railW, h - 34, 0xF0101221);
@@ -364,6 +370,11 @@ public final class AetheriumFullScreen extends Screen {
             return true;
         }
         return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    @Override
+    public void close() {
+        if (client != null) client.setScreen(parent);
     }
 
     @Override
