@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(MinecraftClient.class)
 public abstract class MinecraftClientMixin {
     @Inject(method = "doAttack", at = @At("HEAD"), cancellable = true)
-    private void aetherium$castSkillWithNumberAndLeftClick(CallbackInfoReturnable<Boolean> cir) {
-        if (SkillSlotInput.handleLeftClick((MinecraftClient) (Object) this)) {
+    private void aetherium$preventRepeatedAttackDuringSkillGesture(CallbackInfoReturnable<Boolean> cir) {
+        if (SkillSlotInput.shouldCancelVanillaAttack()) {
             cir.setReturnValue(false);
         }
     }
