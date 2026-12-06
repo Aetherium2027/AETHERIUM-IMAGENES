@@ -1,28 +1,33 @@
 name: Build
 on:
- push:
-  branches: [ main ]
- pull_request:
-  branches: [ main ]
- workflow_dispatch:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
 permissions:
- contents: read
+  contents: read
 jobs:
- build:
-  runs-on: ubuntu-latest
-  steps:
-   - uses: actions/checkout@v4
-   - uses: actions/setup-java@v4
-     with:
-      distribution: temurin
-      java-version: '21'
-   - uses: gradle/actions/setup-gradle@v4
-     with:
-      gradle-version: '8.12'
-   - name: Build Fabric mod
-     run: gradle --no-daemon clean build
-   - uses: actions/upload-artifact@v4
-     with:
-      name: AETHERIUM-IMAGENES
-      path: build/libs/*.jar
-      if-no-files-found: error
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12'
+      - name: Build Fabric mod
+        run: gradle --no-daemon clean build
+      - name: Stage runtime JAR only
+        run: |
+          mkdir -p dist
+          find build/libs -maxdepth 1 -type f -name 'aetherium-imagenes-*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' -exec cp {} dist/ \;
+          test -n "$(find dist -maxdepth 1 -name '*.jar' -print -quit)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AETHERIUM-IMAGENES-${{ github.sha }}
+          path: dist/*.jar
+          if-no-files-found: error
