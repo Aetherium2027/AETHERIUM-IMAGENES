@@ -13,6 +13,7 @@
 - El servidor limita cada página a cuatro fichas.
 - Cliente → Paper: `catalog.select:<category>:<id>`.
 - Paper → cliente: JSON `catalog.result` con `accepted` y `message`.
+- Paper → cliente: JSON `skillbar.result` con `accepted:false` y `message` cuando CONTROLGUI no puede enrutar un lanzamiento. No se envía confirmación de éxito; Skill-Forge informa el resultado real.
 - Cliente → Paper: `skillbar.cast:<slot>` con un único espacio de `1` a `8`.
 - CONTROLGUI enruta el lanzamiento al comando validado `/skillbar cast <slot>` de Skill-Forge. El cliente nunca envía IDs de habilidad, coste, enfriamiento ni resultado de validación.
 
