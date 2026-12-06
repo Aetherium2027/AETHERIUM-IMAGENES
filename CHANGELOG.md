@@ -32,3 +32,7 @@
 ## 0.2.2
 - Fixed legacy Base64 texture reconstruction to accept the original wrapped Base64 lines.
 - Corrected the six imported style preview dimensions from their source manifests.
+
+
+## 0.2.3
+- Declared the legacy asset assembly dependency for both the runtime resources JAR and the sources JAR, fixing Gradle task validation.
