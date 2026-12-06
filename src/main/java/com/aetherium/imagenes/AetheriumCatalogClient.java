@@ -70,7 +70,8 @@ public final class AetheriumCatalogClient {
             AetheriumImagenesClient.LOGGER.info("Received server catalog: races={}, classes={}, skills={}",
                     getItems("races").size(), getItems("classes").size(), getItems("skills").size());
         } catch (RuntimeException exception) {
-            LAST_RESULT = "El servidor envió un catálogo no válido.";\n            AetheriumImagenesClient.LOGGER.error("Invalid AETHERIUM catalog response; client cache was not updated.", exception);
+            LAST_RESULT = "El servidor envió un catálogo no válido.";
+            AetheriumImagenesClient.LOGGER.error("Invalid AETHERIUM catalog response; client cache was not updated.", exception);
         }
     }
 
