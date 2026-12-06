@@ -43,6 +43,8 @@ public final class AetheriumPackAdapter {
         try {
             BUTTON.invoke(null, context, textRenderer, x, y, width, height,
                     label, selected, mouseX, mouseY);
+            // A successful invocation means the shared renderer drew the button;
+            // hover state is visual only and must not trigger a second fallback draw.
             return true;
         } catch (ReflectiveOperationException exception) {
             return false;
