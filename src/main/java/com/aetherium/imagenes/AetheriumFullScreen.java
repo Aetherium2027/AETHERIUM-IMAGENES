@@ -309,21 +309,6 @@ public final class AetheriumFullScreen extends Screen {
         }
     }
 
-    private void drawCatalogCard(DrawContext context, AetheriumCatalogClient.Entry entry,
-                                 int x, int y, int width, int height, boolean selected,
-                                 int index, int mouseX, int mouseY) {
-        drawButton(context, x, y, width, height, "", selected, mouseX, mouseY);
-        int iconX = x + 7, iconY = y + 5, iconSize = height - 10;
-        boolean hasPortrait = drawProfileImage(context, entry.image(), iconX, iconY, iconSize, iconSize);
-        if (hasPortrait) context.drawBorder(iconX, iconY, iconSize, iconSize, selected ? GOLD : 0xFF766A8A);
-        else drawEmblem(context, iconX + 2, iconY + 2, iconSize - 4, index, "✦", selected);
-        int color = selected ? GOLD : 0xFFF0EAF7;
-        context.drawTextWithShadow(textRenderer,
-                Text.literal(textRenderer.trimToWidth(entry.name(), width - iconSize - 34)),
-                x + iconSize + 18, y + height / 2 - 4, color);
-        if (selected) context.fill(x + width - 4, y + 5, x + width - 2, y + height - 5, GOLD);
-    }
-
     private boolean drawProfileImage(DrawContext context, String resource, int x, int y, int width, int height) {
         if (resource == null || resource.isBlank()) return false;
         Identifier id = Identifier.tryParse(resource);
