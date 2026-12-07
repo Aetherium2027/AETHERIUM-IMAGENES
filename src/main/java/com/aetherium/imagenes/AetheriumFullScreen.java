@@ -60,7 +60,7 @@ public final class AetheriumFullScreen extends Screen {
         context.fill(0, 57, w, 59, 0xFFE8C77A);
         context.drawTextWithShadow(textRenderer, Text.literal("✦ AETHERIUM"), 24, 20, GOLD);
         context.drawTextWithShadow(textRenderer, Text.literal("Más allá del cielo, incluso los dioses caen"), 170, 22, MUTED);
-        context.drawTextWithShadow(textRenderer, Text.literal("INTERFAZ  0.3.14"), w - 132, 22, GOLD);
+        context.drawTextWithShadow(textRenderer, Text.literal("INTERFAZ  0.3.15"), w - 132, 22, GOLD);
 
         int railW = 172;
         context.fill(0, 59, railW, h - 34, 0xF0101221);
@@ -83,7 +83,8 @@ public final class AetheriumFullScreen extends Screen {
         context.drawTextWithShadow(textRenderer, Text.literal(sectionSubtitle()), contentX + 22, panelY + 38, MUTED);
 
         if (isCatalogSection()) renderCatalog(context, contentX, panelY, contentW, panelH, mouseX, mouseY);
-        else renderHome(context, contentX, panelY, contentW, panelH, mouseX, mouseY);
+        else if ("Inicio".equals(section)) renderHome(context, contentX, panelY, contentW, panelH, mouseX, mouseY);
+        else renderSectionPlaceholder(context, contentX, panelY, contentW, panelH);
 
         int sideX = w - 244;
         if (!AetheriumPackAdapter.tryPanel(context, sideX, panelY, w - 18 - sideX, panelH)) {
@@ -141,6 +142,26 @@ public final class AetheriumFullScreen extends Screen {
                 context.drawTextWithShadow(textRenderer, Text.literal(styleNames[i]), bx, by + previewH + 4, MUTED);
             }
         }
+    }
+
+    private void renderSectionPlaceholder(DrawContext context, int x, int y, int w, int h) {
+        String heading = switch (section) {
+            case "Misiones" -> "CONTRATOS Y AVENTURAS";
+            case "Facciones" -> "ÓRDENES Y ALIANZAS";
+            case "Mundo" -> "REGIONES Y DIMENSIONES";
+            case "Perfil" -> "PERFIL DEL VIAJERO";
+            default -> section.toUpperCase(Locale.ROOT);
+        };
+        context.drawTextWithShadow(textRenderer, Text.literal(heading), x + 28, y + 104, GOLD);
+        context.drawTextWithShadow(textRenderer,
+                Text.literal("Este apartado todavía no está conectado a su módulo de servidor."),
+                x + 28, y + 132, 0xFFFFFFFF);
+        context.drawTextWithShadow(textRenderer,
+                Text.literal("No se mostrarán datos ficticios ni controles que aparenten estar operativos."),
+                x + 28, y + 154, MUTED);
+        context.drawTextWithShadow(textRenderer,
+                Text.literal("Las fichas interactivas disponibles actualmente son Razas, Clases y Habilidades."),
+                x + 28, y + 190, 0xFFE7D7FF);
     }
 
     private void renderCatalog(DrawContext context, int x, int y, int w, int h, int mx, int my) {
@@ -313,6 +334,10 @@ public final class AetheriumFullScreen extends Screen {
             case "Razas" -> "Linajes, culturas y orígenes del mundo.";
             case "Clases" -> "Caminos de combate, especializaciones y evoluciones.";
             case "Habilidades" -> "Técnicas, poderes, requisitos y progresión.";
+            case "Misiones" -> "Contratos y aventuras del viajero.";
+            case "Facciones" -> "Órdenes, alianzas y grupos del mundo.";
+            case "Mundo" -> "Regiones, dimensiones y lugares descubiertos.";
+            case "Perfil" -> "Tu identidad y progreso en AETHERIUM.";
             default -> "Tu camino dentro de AETHERIUM.";
         };
     }
@@ -356,7 +381,7 @@ public final class AetheriumFullScreen extends Screen {
                     notice = "Solicitud enviada: " + selectedId;
                     return true;
                 }
-            } else {
+            } else if ("Inicio".equals(section)) {
                 String[] cards = {"Razas", "Clases", "Habilidades", "Misiones", "Facciones", "Mundo"};
                 int cardW = Math.max(112, (width - (railW + 22) - 270 - 60 - 28) / 3);
                 for (int i = 0; i < cards.length; i++) {
