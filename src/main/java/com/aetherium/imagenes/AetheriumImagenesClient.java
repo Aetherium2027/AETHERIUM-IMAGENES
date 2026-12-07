@@ -31,12 +31,14 @@ public final class AetheriumImagenesClient implements ClientModInitializer {
             SkillSlotInput.tick(client);
             if (client.player == null || openMenuKey == null) return;
             while (openMenuKey.wasPressed()) {
-                boolean aHeld = GLFW.glfwGetKey(client.getWindow().getHandle(), GLFW.GLFW_KEY_A) == GLFW.GLFW_PRESS;
-                if (aHeld && client.currentScreen == null) {
-                    client.setScreen(new AetheriumFullScreen());
+                if (client.currentScreen == null) {
+                    client.setScreen(new AetheriumInventoryScreen(null));
+                } else if (client.currentScreen instanceof AetheriumInventoryScreen
+                        || client.currentScreen instanceof AetheriumFullScreen) {
+                    client.setScreen(null);
                 }
             }
         });
-        LOGGER.info("AETHERIUM Imagenes 0.3.14 initialized. Skill gesture: hold left mouse, then press 1-8.");
+        LOGGER.info("AETHERIUM Imagenes 0.3.19 initialized. E opens the custom player inventory; skill gesture: hold left mouse, then press 1-8.");
     }
 }
