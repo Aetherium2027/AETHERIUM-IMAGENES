@@ -55,17 +55,12 @@ public final class AetheriumFullScreen extends Screen {
             int y = (i * 113 + 29) % Math.max(1, h);
             context.fill(x, y, x + 2, y + 2, 0x557E79B8);
         }
-        context.fill(0, 0, w, 58, 0xFF111322);
-        context.fill(0, 57, w, 59, 0xFFE8C77A);
-        context.drawTextWithShadow(textRenderer, Text.literal("✦ AETHERIUM"), 24, 20, GOLD);
-        context.drawTextWithShadow(textRenderer, Text.literal("Más allá del cielo, incluso los dioses caen"), 170, 22, MUTED);
-        context.drawTextWithShadow(textRenderer, Text.literal("INTERFAZ  0.3.18"), w - 252, 22, GOLD);
-        drawButton(context, w - 142, 12, 120, 32, "Cerrar", false, mouseX, mouseY);
-
+        // Compact layout: remove the branding/version header and its yellow divider.
+        // ESC remains available to close the screen, so no space is reserved for a header.
         int railW = 172;
-        context.fill(0, 59, railW, h - 34, 0xF0101221);
-        context.fill(railW - 2, 59, railW, h - 34, 0xFF725E48);
-        int navY = 88;
+        context.fill(0, 0, railW, h, 0xF0101221);
+        context.fill(railW - 2, 0, railW, h, 0xFF725E48);
+        int navY = 24;
         for (String item : SECTIONS) {
             drawNavigationItem(context, 18, navY, railW - 36, 38, item, item.equals(section), mouseX, mouseY);
             navY += 48;
@@ -73,8 +68,8 @@ public final class AetheriumFullScreen extends Screen {
 
         int contentX = railW + 22;
         int contentW = Math.max(160, w - contentX - 22);
-        int panelY = 82;
-        int panelH = h - 132;
+        int panelY = 20;
+        int panelH = Math.max(180, h - 28);
         if (!AetheriumPackAdapter.tryPanel(context, contentX, panelY, contentW, panelH)) {
             context.fill(contentX, panelY, contentX + contentW, panelY + panelH, PANEL);
             context.fill(contentX, panelY, contentX + contentW, panelY + 2, GOLD);
@@ -87,9 +82,6 @@ public final class AetheriumFullScreen extends Screen {
         else if ("Inicio".equals(section)) renderHome(context, contentX, panelY, contentW, panelH, mouseX, mouseY);
         else renderSectionPlaceholder(context, contentX, panelY, contentW, panelH);
 
-        context.fill(0, h - 34, w, h, 0xFF111322);
-        context.drawTextWithShadow(textRenderer, Text.literal("AETHERIUM  •  El mundo decidirá qué hacer contigo."), 18, h - 22, MUTED);
-        context.drawTextWithShadow(textRenderer, Text.literal("A + E  Abrir  •  ESC  Cerrar"), w - 190, h - 22, GOLD);
         super.render(context, mouseX, mouseY, delta);
     }
 
@@ -324,7 +316,12 @@ public final class AetheriumFullScreen extends Screen {
             int drawW = Math.max(1, Math.round(textureWidth * scale));
             int drawH = Math.max(1, Math.round(textureHeight * scale));
             // 0xF2FFFFFF = 95% opacity. Character artwork is never faded.
-            context.drawTexture(RenderLayer::getGuiTextured, id, x, y, 0, 0,
+            // Center the full portrait inside its destination slot while preserving
+            // its aspect ratio; this applies to race and class cards, detail art,
+            // and every other catalog portrait using this shared renderer.
+            int centeredX = x + (width - drawW) / 2;
+            int centeredY = y + (height - drawH) / 2;
+            context.drawTexture(RenderLayer::getGuiTextured, id, centeredX, centeredY, 0, 0,
                     drawW, drawH, textureWidth, textureHeight, 0xF2FFFFFF);
             return true;
         } catch (IOException | RuntimeException exception) {
@@ -427,7 +424,7 @@ public final class AetheriumFullScreen extends Screen {
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
-        int railW = 172, navY = 88;
+        int railW = 172, navY = 24;
         for (String item : SECTIONS) {
             if (inside(mouseX, mouseY, 18, navY, railW - 36, 38)) {
                 section = item;
@@ -438,8 +435,8 @@ public final class AetheriumFullScreen extends Screen {
             }
             navY += 48;
         }
-        if (inside(mouseX, mouseY, width - 142, 12, 120, 32)) { close(); return true; }
-        if (mouseX >= railW + 22 && mouseX < width - 22 && mouseY >= 158) {
+        // ESC closes the screen; the former header close button is intentionally removed.
+        if (mouseX >= railW + 22 && mouseX < width - 22 && mouseY >= 96) {
             if (isCatalogSection()) {
                 List<AetheriumCatalogClient.Entry> items = AetheriumCatalogClient.getItems(categoryKey());
                 int contentW = width - (railW + 22) - 22;
@@ -449,15 +446,15 @@ public final class AetheriumFullScreen extends Screen {
                 for (int i = start; i < end; i++) {
                     int local = i - start;
                     int bx = railW + 44 + (local % 2) * (cardW + gap);
-                    int by = 158 + (local / 2) * (cardH + 9);
+                    int by = 96 + (local / 2) * (cardH + 9);
                     if (inside(mouseX, mouseY, bx, by, cardW, cardH)) {
                         selectedId = items.get(i).id();
                         notice = "Ficha recibida del servidor: " + items.get(i).name();
                         return true;
                     }
                 }
-                int detailY = 82 + 76 + ((end - start + 1) / 2) * (cardH + 9) + 10;
-                int bottom = 82 + (height - 132) - 18;
+                int detailY = 20 + 76 + ((end - start + 1) / 2) * (cardH + 9) + 10;
+                int bottom = height - 26;
                 if (AetheriumCatalogClient.isLoaded() && !selectedId.isBlank()
                         && inside(mouseX, mouseY, railW + 22 + contentW - 184, bottom - 38, 146, 30)) {
                     AetheriumCatalogClient.requestSelection(categoryKey(), selectedId);
@@ -469,7 +466,7 @@ public final class AetheriumFullScreen extends Screen {
                 int cardW = Math.max(112, (width - (railW + 22) - 22 - 60 - 28) / 3);
                 for (int i = 0; i < cards.length; i++) {
                     int bx = railW + 46 + (i % 3) * (cardW + 14);
-                    int by = 230 + (i / 3) * 94;
+                    int by = 168 + (i / 3) * 94;
                     if (inside(mouseX, mouseY, bx, by, cardW, 78)) {
                         section = cards[i];
                         selectedId = "";
