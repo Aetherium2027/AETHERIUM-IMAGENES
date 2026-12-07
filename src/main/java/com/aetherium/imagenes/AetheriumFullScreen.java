@@ -56,15 +56,11 @@ public final class AetheriumFullScreen extends Screen {
             context.fill(x, y, x + 2, y + 2, 0x557E79B8);
         }
         context.fill(0, 0, w, 58, 0xFF111322);
-        context.fill(0, 57, w, 59, 0xFFE8C77A);
         context.drawTextWithShadow(textRenderer, Text.literal("✦ AETHERIUM"), 24, 20, GOLD);
-        context.drawTextWithShadow(textRenderer, Text.literal("Más allá del cielo, incluso los dioses caen"), 170, 22, MUTED);
-        context.drawTextWithShadow(textRenderer, Text.literal("INTERFAZ  0.3.18"), w - 252, 22, GOLD);
         drawButton(context, w - 142, 12, 120, 32, "Cerrar", false, mouseX, mouseY);
 
         int railW = 172;
         context.fill(0, 59, railW, h - 34, 0xF0101221);
-        context.fill(railW - 2, 59, railW, h - 34, 0xFF725E48);
         int navY = 88;
         for (String item : SECTIONS) {
             drawNavigationItem(context, 18, navY, railW - 36, 38, item, item.equals(section), mouseX, mouseY);
@@ -87,9 +83,6 @@ public final class AetheriumFullScreen extends Screen {
         else if ("Inicio".equals(section)) renderHome(context, contentX, panelY, contentW, panelH, mouseX, mouseY);
         else renderSectionPlaceholder(context, contentX, panelY, contentW, panelH);
 
-        context.fill(0, h - 34, w, h, 0xFF111322);
-        context.drawTextWithShadow(textRenderer, Text.literal("AETHERIUM  •  El mundo decidirá qué hacer contigo."), 18, h - 22, MUTED);
-        context.drawTextWithShadow(textRenderer, Text.literal("A + E  Abrir  •  ESC  Cerrar"), w - 190, h - 22, GOLD);
         super.render(context, mouseX, mouseY, delta);
     }
 
@@ -324,8 +317,10 @@ public final class AetheriumFullScreen extends Screen {
             int drawW = Math.max(1, Math.round(textureWidth * scale));
             int drawH = Math.max(1, Math.round(textureHeight * scale));
             // 0xF2FFFFFF = 95% opacity. Character artwork is never faded.
-            context.drawTexture(RenderLayer::getGuiTextured, id, x, y, 0, 0,
-                    drawW, drawH, textureWidth, textureHeight, 0xF2FFFFFF);
+            int centeredX = x + (width - drawW) / 2;
+            int centeredY = y + (height - drawH) / 2;
+            context.drawTexture(RenderLayer::getGuiTextured, id, centeredX, centeredY, 0, 0,
+                    drawW, drawH, textureWidth, textureHeight, 0xFFFFFFFF);
             return true;
         } catch (IOException | RuntimeException exception) {
             AetheriumImagenesClient.LOGGER.warn("Could not draw profile image '{}'.", resource, exception);
