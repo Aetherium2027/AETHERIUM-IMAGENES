@@ -10,6 +10,8 @@ import java.io.DataInputStream;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import java.util.Locale;
+import java.text.Normalizer;
 
 public final class AetheriumFullScreen extends Screen {
     private static final int GOLD = 0xFFE8C77A;
@@ -58,7 +60,7 @@ public final class AetheriumFullScreen extends Screen {
         context.fill(0, 57, w, 59, 0xFFE8C77A);
         context.drawTextWithShadow(textRenderer, Text.literal("✦ AETHERIUM"), 24, 20, GOLD);
         context.drawTextWithShadow(textRenderer, Text.literal("Más allá del cielo, incluso los dioses caen"), 170, 22, MUTED);
-        context.drawTextWithShadow(textRenderer, Text.literal("INTERFAZ  0.3.12"), w - 132, 22, GOLD);
+        context.drawTextWithShadow(textRenderer, Text.literal("INTERFAZ  0.3.13"), w - 132, 22, GOLD);
 
         int railW = 172;
         context.fill(0, 59, railW, h - 34, 0xF0101221);
@@ -196,7 +198,7 @@ public final class AetheriumFullScreen extends Screen {
         if (!selected.requirements().isEmpty() && lineY < bottom - 42)
             lineY = drawWrapped(context, "Requisitos: " + String.join(", ", selected.requirements()), textX, lineY, textW, MUTED) + 2;
         if (!selected.evolutions().isEmpty() && lineY < bottom - 42)
-            drawWrapped(context, "Evoluciones: " + String.join(", ", selected.evolutions()), textX, lineY, textW, GOLD);
+            drawEvolutionIcons(context, selected.evolutions(), textX, lineY, textW, bottom - 42);
         if (!selectedId.isBlank()) {
             drawButton(context, x + w - 184, bottom - 38, 146, 30,
                     AetheriumCatalogClient.isLoaded() ? "Confirmar selección" : "Sincronizando...",
@@ -232,6 +234,25 @@ public final class AetheriumFullScreen extends Screen {
         }
     }
 
+    private void drawEvolutionIcons(DrawContext context, List<String> evolutions, int x, int y, int maxWidth, int maxY) {
+        context.drawTextWithShadow(textRenderer, Text.literal("EVOLUCIONES DISPONIBLES"), x, y, GOLD);
+        int tileY = y + 16;
+        int tileX = x;
+        int tileWidth = Math.max(112, Math.min(176, maxWidth / 2));
+        for (String evolution : evolutions) {
+            if (tileY + 24 > maxY) break;
+            String displayName = evolution.split(" · ", 2)[0].trim();
+            String slug = Normalizer.normalize(displayName, Normalizer.Form.NFD).replaceAll("\\p{M}+", "").toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "_").replaceAll("^_+|_+$", "");
+            Identifier icon = Identifier.of("aetherium", "textures/gui/icons/evolutions/" + slug + ".png");
+            boolean available = client != null && client.getResourceManager().getResource(icon).isPresent();
+            if (tileX + tileWidth > x + maxWidth) { tileX = x; tileY += 27; if (tileY + 24 > maxY) break; }
+            if (available) context.drawTexture(RenderLayer::getGuiTextured, icon, tileX, tileY, 0, 0, 20, 20, 64, 64, 0xFFFFFFFF);
+            else { context.fill(tileX, tileY, tileX + 20, tileY + 20, 0xFF29263A); context.drawBorder(tileX, tileY, 20, 20, 0xFF756A84); }
+            String label = textRenderer.trimToWidth(displayName, tileWidth - 26);
+            context.drawTextWithShadow(textRenderer, Text.literal(label), tileX + 25, tileY + 6, available ? 0xFFE7E1EF : MUTED);
+            tileX += tileWidth;
+        }
+    }
     private AetheriumCatalogClient.Entry selectedEntry(List<AetheriumCatalogClient.Entry> items) {
         for (AetheriumCatalogClient.Entry item : items) if (item.id().equals(selectedId)) return item;
         return items.isEmpty() ? null : items.get(0);
