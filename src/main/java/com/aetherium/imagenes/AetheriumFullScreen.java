@@ -59,7 +59,7 @@ public final class AetheriumFullScreen extends Screen {
         context.fill(0, 57, w, 59, 0xFFE8C77A);
         context.drawTextWithShadow(textRenderer, Text.literal("✦ AETHERIUM"), 24, 20, GOLD);
         context.drawTextWithShadow(textRenderer, Text.literal("Más allá del cielo, incluso los dioses caen"), 170, 22, MUTED);
-        context.drawTextWithShadow(textRenderer, Text.literal("INTERFAZ  0.3.16"), w - 252, 22, GOLD);
+        context.drawTextWithShadow(textRenderer, Text.literal("INTERFAZ  0.3.17"), w - 252, 22, GOLD);
         drawButton(context, w - 142, 12, 120, 32, "Cerrar", false, mouseX, mouseY);
 
         int railW = 172;
@@ -104,11 +104,19 @@ public final class AetheriumFullScreen extends Screen {
             int bx = x + 24 + (i % 3) * (cardW + gap);
             int by = y + 148 + (i / 3) * (cardH + 16);
             drawButton(context, bx, by, cardW, cardH, "", false, mx, my);
-            drawEmblem(context, bx + 12, by + 17, 42, i, sigils[i], false);
+            String portrait = switch (i) {
+                case 0 -> "aetherium:textures/gui/profiles/race_elfo.png";
+                case 1 -> "aetherium:textures/gui/profiles/class_guerrero.png";
+                default -> "";
+            };
+            boolean portraitDrawn = !portrait.isBlank()
+                    && drawProfileImage(context, portrait, bx + 10, by + 10, 54, 58);
+            if (portraitDrawn) context.drawBorder(bx + 10, by + 10, 54, 58, GOLD);
+            else drawEmblem(context, bx + 12, by + 17, 42, i, sigils[i], false);
             context.drawTextWithShadow(textRenderer, Text.literal(cards[i].toUpperCase()),
-                    bx + 66, by + 34, 0xFFF0EAF7);
+                    bx + (portraitDrawn ? 72 : 66), by + 34, 0xFFF0EAF7);
             context.drawTextWithShadow(textRenderer, Text.literal(homeCardSubtitle(i)),
-                    bx + 66, by + 49, MUTED);
+                    bx + (portraitDrawn ? 72 : 66), by + 49, MUTED);
         }
 
         context.drawTextWithShadow(textRenderer, Text.literal("ESTILOS GRÁFICOS REUTILIZADOS"), x + 24, y + 344, GOLD);
