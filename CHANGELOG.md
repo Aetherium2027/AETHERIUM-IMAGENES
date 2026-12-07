@@ -62,3 +62,9 @@
 - Conecta Razas, Clases y Habilidades con el catálogo del servidor.
 - Reutiliza seis fondos heredados; los retratos configurados se dibujan al 95–100% de opacidad.
 - No inventa retratos individuales cuando falta el campo `image`.
+
+
+## 0.3.16
+- Retirado el panel lateral «Crónica del viajero» que reducía y obstruía el espacio de los menús.
+- Ampliado el panel principal hasta el margen derecho seguro.
+- Cierre accesible desde la cabecera y mediante ESC.
