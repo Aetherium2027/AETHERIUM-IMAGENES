@@ -39,3 +39,12 @@ En 0.3.17, los apartados Misiones, Facciones, Mundo y Perfil ya no reutilizan po
 - Los apartados muestran una ilustración temática contextual (raza, clase, misión, facción, mundo o perfil) cuando el paquete de assets está instalado.
 - Añadido marco y acento visual a la selección activa; los estados hover y seleccionado conservan contraste.
 - Las imágenes opcionales mantienen 95–100% de opacidad y el fallback usa emblemas propios sin inventar retratos.
+
+
+### 0.3.19 — Nexus de jugador e inventario AETHERIUM
+- La tecla E abre directamente AetheriumInventoryScreen cuando GUI-MOD no está instalado.
+- Nueva pantalla basada en el PlayerScreenHandler real: mantiene inventario, crafting, armadura, mano secundaria, arrastrar/soltar, intercambiar objetos y vista 3D del jugador.
+- Añadidos paneles laterales, marco y cabecera AETHERIUM; las casillas reales reciben un acabado oscuro con borde dorado.
+- Navegación desde el inventario hacia Razas, Clases, Habilidades, Misiones, Facciones, Mundo y Perfil.
+- Con GUI-MOD instalado, el registro de rutas delega la pantalla inicial al inventario personalizado.
+- No se duplica ni simula el inventario: los objetos siguen siendo los del jugador y el servidor conserva la autoridad.
