@@ -74,3 +74,9 @@
 - Decoración de navegación con emblemas y acentos cromáticos por sección.
 - Tarjetas de inicio con medallones gráficos y subtítulos informativos.
 - Separadores ornamentales en la portada.
+
+
+## 0.3.18
+- Añadidos retratos e iconos a las tarjetas de catálogo.
+- Añadidas ilustraciones temáticas por sección con fallback de emblema.
+- Reforzados los estados hover y seleccionado con acento lateral y marco.
