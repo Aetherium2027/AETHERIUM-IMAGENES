@@ -321,7 +321,12 @@ public final class AetheriumFullScreen extends Screen {
             int drawW = Math.max(1, Math.round(textureWidth * scale));
             int drawH = Math.max(1, Math.round(textureHeight * scale));
             // 0xF2FFFFFF = 95% opacity. Character artwork is never faded.
-            context.drawTexture(RenderLayer::getGuiTextured, id, x, y, 0, 0,
+            // Center the full portrait inside its destination slot while preserving
+            // its aspect ratio; this applies to race and class cards, detail art,
+            // and every other catalog portrait using this shared renderer.
+            int centeredX = x + (width - drawW) / 2;
+            int centeredY = y + (height - drawH) / 2;
+            context.drawTexture(RenderLayer::getGuiTextured, id, centeredX, centeredY, 0, 0,
                     drawW, drawH, textureWidth, textureHeight, 0xF2FFFFFF);
             return true;
         } catch (IOException | RuntimeException exception) {
