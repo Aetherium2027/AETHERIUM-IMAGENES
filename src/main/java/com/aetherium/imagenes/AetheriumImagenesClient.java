@@ -37,6 +37,6 @@ public final class AetheriumImagenesClient implements ClientModInitializer {
                 }
             }
         });
-        LOGGER.info("AETHERIUM Imagenes 0.3.12 initialized. Skill gesture: hold left mouse, then press 1-8.");
+        LOGGER.info("AETHERIUM Imagenes 0.3.13 initialized. Skill gesture: hold left mouse, then press 1-8.");
     }
 }
