@@ -1,3 +1,7 @@
+## 0.3.14
+- Evita cuadros de sustitución cuando falta un icono opcional; conserva únicamente el nombre de la evolución.
+- Mantiene el renderizado de los 62 iconos recuperados cuando está instalado Aetherium Visual Assets.
+
 ## 0.3.13
 - Conecta los 62 iconos recuperados de evolución a las fichas de clase, usando los nombres normalizados del catálogo.
 - Declara `aetherium_visual_assets` como dependencia opcional de recursos; el menú conserva el texto si no está instalado.
