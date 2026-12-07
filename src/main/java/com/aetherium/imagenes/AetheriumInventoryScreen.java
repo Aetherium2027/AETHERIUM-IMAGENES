@@ -62,8 +62,6 @@ public final class AetheriumInventoryScreen extends InventoryScreen {
             context.drawTextWithShadow(textRenderer, Text.literal("Los espacios centrales"), 34, 176, MUTED);
             context.drawTextWithShadow(textRenderer, Text.literal("son tu inventario real."), 34, 189, MUTED);
         }
-        context.fill(0, height - 28, width, height, 0xF20E1020);
-        context.drawTextWithShadow(textRenderer, Text.literal("Arrastra los objetos para moverlos · E o ESC para cerrar"), 20, height - 18, MUTED);
     }
 
     private void drawPanel(DrawContext context, int x, int y, int w, int h) {
