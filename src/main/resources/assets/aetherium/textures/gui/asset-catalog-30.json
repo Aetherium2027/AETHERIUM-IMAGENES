@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "project": "AETHERIUM",
+  "target": "Minecraft Java 1.21.4 / Fabric / Java 21",
+  "status": "production_catalog_only_images_not_generated",
+  "export_rules": {
+    "backgrounds": {
+      "format": "PNG",
+      "width": 2560,
+      "height": 1440,
+      "aspect_ratio": "16:9",
+      "color_profile": "sRGB",
+      "transparency": false
+    },
+    "characters": {
+      "format": "PNG",
+      "width": 1024,
+      "height": 1536,
+      "background": "transparent",
+      "color_profile": "sRGB"
+    },
+    "decorations": {
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "background": "transparent",
+      "color_profile": "sRGB"
+    },
+    "icon_sheets": {
+      "format": "PNG",
+      "width": 2048,
+      "height": 2048,
+      "background": "transparent",
+      "color_profile": "sRGB"
+    },
+    "universal": [
+      "No text, letters, numbers, logos or watermarks",
+      "No interface panels, buttons or menus inside artwork",
+      "Keep background center visually calm enough for interface panels",
+      "Do not convert PNG files to JPEG"
+    ]
+  },
+  "assets": [
+    {
+      "id": "01",
+      "path": "backgrounds/celestial/celestial_background_01.png",
+      "type": "background",
+      "style": "celestial",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Celestial divine palace floating among luminous clouds, golden towers, blue nebula, stars and heavenly waterfalls; anime fantasy RPG environment, cinematic wide composition. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "02",
+      "path": "backgrounds/celestial/celestial_background_02.png",
+      "type": "background",
+      "style": "celestial",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Sacred cosmic garden above the heavens, glowing celestial trees, floating islands, constellations, radiant waterfalls and enormous moon. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "03",
+      "path": "backgrounds/celestial/celestial_background_03.png",
+      "type": "background",
+      "style": "celestial",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Ancient observatory of the gods, celestial rings, star maps represented only as visual constellations, giant luminous moon, ethereal blue and gold light. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "04",
+      "path": "characters/celestial_character_goddess.png",
+      "type": "character",
+      "style": "celestial",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Adult celestial goddess, long silver hair, elegant white and gold divine armor, luminous wings, floating magical particles, full body. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "05",
+      "path": "characters/celestial_character_guardian.png",
+      "type": "character",
+      "style": "celestial",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Adult male celestial guardian, silver hair, ornate golden armor, radiant sword, majestic feathered wings, divine aura, full body. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "06",
+      "path": "backgrounds/chino/chino_background_01.png",
+      "type": "background",
+      "style": "chino",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Ancient Chinese fantasy imperial palace among misty mountains, red and gold roofs, waterfalls, blooming peach trees and lanterns. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "07",
+      "path": "backgrounds/chino/chino_background_02.png",
+      "type": "background",
+      "style": "chino",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Mystical eastern dragon sanctuary, stone bridges, floating mountains, ancient temple, luminous clouds, jade and gold palette. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "08",
+      "path": "backgrounds/chino/chino_background_03.png",
+      "type": "background",
+      "style": "chino",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Enchanted Chinese imperial garden at sunset, red maple trees, pagodas, golden water reflections and magical atmosphere. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "09",
+      "path": "characters/chino_character_dragon_warrior.png",
+      "type": "character",
+      "style": "chino",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Adult Chinese fantasy dragon warrior, dark hair, ornate jade and gold armor, dragon motifs and magical spear, full body. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "10",
+      "path": "characters/chino_character_spirit.png",
+      "type": "character",
+      "style": "chino",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Adult female eastern spirit sorceress, flowing silk robes, long black hair, jade ornaments, magical floating ribbons, full body. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "11",
+      "path": "backgrounds/coreano/coreano_background_01.png",
+      "type": "background",
+      "style": "coreano",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Elegant Korean fantasy royal palace under luminous full moon, traditional architecture, cherry blossoms, mist and lantern reflections. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "12",
+      "path": "backgrounds/coreano/coreano_background_02.png",
+      "type": "background",
+      "style": "coreano",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Mystical Korean mountain kingdom, traditional temple, waterfalls, ancient pine forest, floating lights and magical moonlit sky. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "13",
+      "path": "characters/coreano_character_prince.png",
+      "type": "character",
+      "style": "coreano",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Adult Korean fantasy prince, long dark hair, refined traditional royal clothing with silver embroidery and magical sword, full body. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "14",
+      "path": "backgrounds/demoniaco/demonic_background_01.png",
+      "type": "background",
+      "style": "demoniaco",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Enormous demonic fortress in volcanic wasteland, crimson sky, black stone towers, rivers of glowing lava, dark fantasy. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "15",
+      "path": "backgrounds/demoniaco/demonic_background_02.png",
+      "type": "background",
+      "style": "demoniaco",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Ancient forbidden throne room, obsidian pillars, crimson magical flames, dark red stained glass and demonic architecture. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "16",
+      "path": "backgrounds/demoniaco/demonic_background_03.png",
+      "type": "background",
+      "style": "demoniaco",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Dark fantasy underworld, gigantic black mountains, blood-red moon, ancient ruins, glowing magical portals and dramatic clouds. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "17",
+      "path": "characters/demonic_character_king.png",
+      "type": "character",
+      "style": "demoniaco",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Adult demon king, elegant black armor with crimson ornaments, curved horns, dark wings, glowing magical eyes, full body. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "18",
+      "path": "characters/demonic_character_queen.png",
+      "type": "character",
+      "style": "demoniaco",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Adult demon queen, long dark crimson hair, elegant black and red royal armor, ornamental horns and dark magical energy, full body. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "19",
+      "path": "backgrounds/europeo/european_background_01.png",
+      "type": "background",
+      "style": "europeo",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Medieval European fantasy kingdom, enormous stone castle, green hills, waterfalls, distant mountains and magical forest. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "20",
+      "path": "backgrounds/europeo/european_background_02.png",
+      "type": "background",
+      "style": "europeo",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Ancient elven kingdom hidden inside enchanted forest, elegant towers, glowing plants, stone bridges and magical waterfalls. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "21",
+      "path": "characters/elf_character.png",
+      "type": "character",
+      "style": "europeo",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Adult elven warrior, long silver hair, pointed ears, ornate forest armor, elegant bow and green magical particles, full body. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "22",
+      "path": "backgrounds/japones/japanese_background_01.png",
+      "type": "background",
+      "style": "japones",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Japanese fantasy shrine surrounded by cherry blossoms, red torii gates, distant mountains, luminous full moon and sakura petals. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "23",
+      "path": "backgrounds/japones/japanese_background_02.png",
+      "type": "background",
+      "style": "japones",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Mystical Japanese imperial garden, traditional wooden palace, koi pond, sakura trees, lanterns and misty mountains. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "24",
+      "path": "characters/japanese_character_samurai.png",
+      "type": "character",
+      "style": "japones",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Adult Japanese fantasy samurai, elegant black and red armor, katana, flowing dark hair and sakura petals, full body. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "25",
+      "path": "characters/japanese_character_priestess.png",
+      "type": "character",
+      "style": "japones",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Adult Japanese fantasy shrine priestess, white and red robes, long dark hair, sacred visual talismans without writing, sakura petals, full body. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "26",
+      "path": "decorations/aetherium_frame_gold.png",
+      "type": "decoration",
+      "style": "universal",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Symmetrical ornate fantasy RPG interface frame, golden filigree, subtle magical gemstones, transparent center and transparent background. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "27",
+      "path": "decorations/aetherium_frame_demon.png",
+      "type": "decoration",
+      "style": "universal",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Symmetrical dark fantasy interface frame, black metal, crimson gemstones, elegant demonic motifs, transparent center and background. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "28",
+      "path": "decorations/aetherium_magic_particles.png",
+      "type": "decoration",
+      "style": "universal",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Isolated collection of elegant fantasy magical particles, blue, gold and silver sparks, stars and ethereal energy trails. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "29",
+      "path": "icons/aetherium_icons_rpg.png",
+      "type": "icon_sheet",
+      "style": "universal",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Sprite sheet with seven separate aligned fantasy RPG symbols: races, classes, skills, missions, factions, world map and profile; gold style, generous transparent spacing. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    },
+    {
+      "id": "30",
+      "path": "icons/aetherium_icons_inventory.png",
+      "type": "icon_sheet",
+      "style": "universal",
+      "status": "planned_not_generated",
+      "prompt": "High-quality anime fantasy game artwork. Sprite sheet with eight separate aligned fantasy RPG symbols: weapons, armor, accessories, potions, materials, crafting, treasure and settings; gold and silver style, generous transparent spacing. No text, letters, numbers, logos or watermark. Consistent professional fantasy RPG art direction."
+    }
+  ]
+}
