@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.12
+- Añade estados de botón normal, hover, seleccionado y desactivado al puente compartido PACK y al fallback local.
+- Enfoca automáticamente la primera ficha disponible al abrir un catálogo.
+- Mantiene desactivada la confirmación hasta sincronizar razas, clases y habilidades completas.
+- Bloquea el clic de confirmación mientras el catálogo todavía está sincronizándose.
+- Actualiza el rótulo visible de interfaz y versión del mod.
+
 ## 0.3.11
 - Lee respuestas `skillbar.result` para mostrar errores de enrutamiento enviados por CONTROLGUI.
 
