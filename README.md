@@ -4,7 +4,7 @@ Mod Fabric cliente 1.21.4 / Java 21 para el catálogo visual: iconos originales,
 
 Cada raza, clase, habilidad, rango, divinidad, facción, criatura, montura y profesión tendrá identidad gráfica propia. PNG transparente con variantes normal, hover, seleccionado, bloqueado y desactivado. No usar objetos vanilla como sustitutos de logotipos.
 
-Versión actual: `0.3.16`.
+Versión actual: `0.3.17`.
 
 Los retratos de razas y clases se sirven desde `Aetherium-Visual-Assets-0.1.0.jar` (mod complementario opcional). Debe instalarse junto a este mod para cargar `aetherium:textures/gui/profiles/`. Los 62 iconos de evolución se muestran en las fichas de clase cuando el recurso está instalado; si falta, la interfaz conserva el nombre y no inventa una imagen. Los iconos de habilidades también están disponibles en el paquete complementario.
 
@@ -19,10 +19,16 @@ Ver `docs/ASSET-SCHEMA.md` y `docs/PROTOCOL.md`.
 Los catálogos vienen del servidor; las selecciones muestran confirmación verde o rechazo rojo únicamente tras recibir la respuesta autoritativa. Retratos de personaje: 95–100% de opacidad; iconos de evolución: 100%; fondos heredados: 100%. ESC y Cerrar regresan a la pantalla de origen cuando se abre desde GUI-MOD.
 
 
-En 0.3.16, los apartados Misiones, Facciones, Mundo y Perfil ya no reutilizan por error la pantalla de Inicio: muestran claramente que su integración de servidor está pendiente. Las fichas conectadas siguen siendo Razas, Clases y Habilidades.
+En 0.3.17, los apartados Misiones, Facciones, Mundo y Perfil ya no reutilizan por error la pantalla de Inicio: muestran claramente que su integración de servidor está pendiente. Las fichas conectadas siguen siendo Razas, Clases y Habilidades.
 
 
-### 0.3.16
+### 0.3.17
 - Eliminado el panel lateral permanente «Crónica del viajero» de la pantalla principal para evitar que invada el menú del jugador y del Arquitecto.
 - El panel de contenido ahora aprovecha el ancho liberado.
 - Botón Cerrar trasladado a la cabecera; ESC sigue cerrando la interfaz.
+
+ 
+### 0.3.17
+- Añadidos emblemas gráficos diferenciados para las ocho secciones de navegación.
+- Tarjetas del inicio ahora incluyen medallones, títulos y subtítulos, con jerarquía visual consistente.
+- Conservadas las ilustraciones de estilos reutilizados y las fichas gráficas del catálogo.
