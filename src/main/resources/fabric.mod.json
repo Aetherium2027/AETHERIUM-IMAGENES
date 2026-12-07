@@ -14,7 +14,8 @@
   ],
   "suggests": {
     "aetherium_pack": "*",
-    "aetherium_gui_mod": "*"
+    "aetherium_gui_mod": "*",
+    "aetherium_visual_assets": "*"
   },
   "depends": {
     "fabricloader": ">=0.16.10",
