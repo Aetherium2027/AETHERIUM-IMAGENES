@@ -58,7 +58,7 @@ public final class AetheriumFullScreen extends Screen {
         context.fill(0, 57, w, 59, 0xFFE8C77A);
         context.drawTextWithShadow(textRenderer, Text.literal("✦ AETHERIUM"), 24, 20, GOLD);
         context.drawTextWithShadow(textRenderer, Text.literal("Más allá del cielo, incluso los dioses caen"), 170, 22, MUTED);
-        context.drawTextWithShadow(textRenderer, Text.literal("INTERFAZ  0.3.11"), w - 132, 22, GOLD);
+        context.drawTextWithShadow(textRenderer, Text.literal("INTERFAZ  0.3.12"), w - 132, 22, GOLD);
 
         int railW = 172;
         context.fill(0, 59, railW, h - 34, 0xF0101221);
@@ -143,6 +143,7 @@ public final class AetheriumFullScreen extends Screen {
 
     private void renderCatalog(DrawContext context, int x, int y, int w, int h, int mx, int my) {
         List<AetheriumCatalogClient.Entry> items = AetheriumCatalogClient.getItems(categoryKey());
+        if (selectedId.isBlank() && !items.isEmpty()) selectedId = items.get(0).id();
         int cols = 2, gap = 12, cardH = 46;
         int cardW = Math.max(120, (w - 58 - gap) / cols);
         int start = Math.min(catalogScroll, Math.max(0, items.size() - 8));
@@ -197,7 +198,9 @@ public final class AetheriumFullScreen extends Screen {
         if (!selected.evolutions().isEmpty() && lineY < bottom - 42)
             drawWrapped(context, "Evoluciones: " + String.join(", ", selected.evolutions()), textX, lineY, textW, GOLD);
         if (!selectedId.isBlank()) {
-            drawButton(context, x + w - 184, bottom - 38, 146, 30, "Solicitar selección", false, mx, my);
+            drawButton(context, x + w - 184, bottom - 38, 146, 30,
+                    AetheriumCatalogClient.isLoaded() ? "Confirmar selección" : "Sincronizando...",
+                    false, AetheriumCatalogClient.isLoaded(), mx, my);
         }
         if (items.size() > 8) {
             context.drawTextWithShadow(textRenderer, Text.literal("Rueda del ratón: recorrer fichas (" + (start + 1) + "-" + end + " / " + items.size() + ")"),
@@ -235,16 +238,23 @@ public final class AetheriumFullScreen extends Screen {
     }
 
     private void drawButton(DrawContext c, int x, int y, int w, int h, String label, boolean active, int mx, int my) {
-        if (AetheriumPackAdapter.tryButton(c, textRenderer, x, y, w, h, Text.literal(label), active, mx, my)) return;
-        boolean hover = mx >= x && mx <= x + w && my >= y && my <= y + h;
-        int fill = active ? 0xFF40334E : hover ? 0xFF39334A : 0xFF202236;
-        int edge = active || hover ? GOLD : 0xFF5B536B;
+        drawButton(c, x, y, w, h, label, active, true, mx, my);
+    }
+
+    private void drawButton(DrawContext c, int x, int y, int w, int h, String label,
+                            boolean active, boolean enabled, int mx, int my) {
+        if (AetheriumPackAdapter.tryButton(c, textRenderer, x, y, w, h,
+                Text.literal(label), active, enabled, mx, my)) return;
+        boolean hover = enabled && mx >= x && mx <= x + w && my >= y && my <= y + h;
+        int fill = !enabled ? 0xFF171827 : active ? 0xFF40334E : hover ? 0xFF39334A : 0xFF202236;
+        int edge = !enabled ? 0xFF383344 : active || hover ? GOLD : 0xFF5B536B;
+        int text = !enabled ? 0xFF777385 : active || hover ? GOLD : 0xFFE2DEEA;
         c.fill(x, y, x + w, y + h, fill);
         c.fill(x, y, x + w, y + 2, edge);
         c.fill(x, y + h - 2, x + w, y + h, edge);
         c.fill(x, y, x + 2, y + h, edge);
         c.fill(x + w - 2, y, x + w, y + h, edge);
-        c.drawTextWithShadow(textRenderer, Text.literal(label), x + 12, y + h / 2 - 4, active || hover ? GOLD : 0xFFE2DEEA);
+        c.drawTextWithShadow(textRenderer, Text.literal(label), x + 12, y + h / 2 - 4, text);
     }
 
     private int drawWrapped(DrawContext c, String value, int x, int y, int maxWidth, int color) {
@@ -320,8 +330,8 @@ public final class AetheriumFullScreen extends Screen {
                 }
                 int detailY = 82 + 76 + ((end - start + 1) / 2) * (cardH + 9) + 10;
                 int bottom = 82 + (height - 132) - 18;
-                if (!selectedId.isBlank() && inside(mouseX, mouseY, railW + 22 + contentW - 184,
-                        bottom - 38, 146, 30)) {
+                if (AetheriumCatalogClient.isLoaded() && !selectedId.isBlank()
+                        && inside(mouseX, mouseY, railW + 22 + contentW - 184, bottom - 38, 146, 30)) {
                     AetheriumCatalogClient.requestSelection(categoryKey(), selectedId);
                     notice = "Solicitud enviada: " + selectedId;
                     return true;
