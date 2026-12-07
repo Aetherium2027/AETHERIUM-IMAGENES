@@ -40,7 +40,7 @@ public final class AetheriumInventoryScreen extends InventoryScreen {
             context.fill(px, py, px + 2, py + 2, 0x557E79B8);
         }
         context.fill(0, 0, width, 58, 0xF20E1020);
-        context.fill(0, 57, width, 59, GOLD);
+        // Yellow horizontal divider removed to keep the character navigation unobstructed.
         context.drawTextWithShadow(textRenderer, Text.literal("✦ AETHERIUM"), 22, 18, GOLD);
         context.drawTextWithShadow(textRenderer, Text.literal("NEXUS DEL JUGADOR  •  INVENTARIO"), 22, 36, MUTED);
 
