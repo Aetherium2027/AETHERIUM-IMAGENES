@@ -80,3 +80,10 @@
 - Añadidos retratos e iconos a las tarjetas de catálogo.
 - Añadidas ilustraciones temáticas por sección con fallback de emblema.
 - Reforzados los estados hover y seleccionado con acento lateral y marco.
+
+
+## 0.3.19
+- Primera pantalla funcional de inventario AETHERIUM basada en InventoryScreen/PlayerScreenHandler.
+- Conserva las ranuras reales, equipamiento, mano secundaria, crafting, arrastre y modelo 3D del jugador.
+- Añade presentación gráfica AETHERIUM y navegación a las secciones del Nexus.
+- La tecla E abre el inventario personalizado también en instalaciones sin GUI-MOD.
