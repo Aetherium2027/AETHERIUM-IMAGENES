@@ -59,7 +59,7 @@ public final class AetheriumFullScreen extends Screen {
         context.fill(0, 57, w, 59, 0xFFE8C77A);
         context.drawTextWithShadow(textRenderer, Text.literal("✦ AETHERIUM"), 24, 20, GOLD);
         context.drawTextWithShadow(textRenderer, Text.literal("Más allá del cielo, incluso los dioses caen"), 170, 22, MUTED);
-        context.drawTextWithShadow(textRenderer, Text.literal("INTERFAZ  0.3.17"), w - 252, 22, GOLD);
+        context.drawTextWithShadow(textRenderer, Text.literal("INTERFAZ  0.3.18"), w - 252, 22, GOLD);
         drawButton(context, w - 142, 12, 120, 32, "Cerrar", false, mouseX, mouseY);
 
         int railW = 172;
@@ -81,6 +81,7 @@ public final class AetheriumFullScreen extends Screen {
         }
         context.drawTextWithShadow(textRenderer, Text.literal(section.toUpperCase()), contentX + 22, panelY + 18, GOLD);
         context.drawTextWithShadow(textRenderer, Text.literal(sectionSubtitle()), contentX + 22, panelY + 38, MUTED);
+        if (isCatalogSection()) drawSectionArtwork(context, contentX + contentW - 112, panelY + 8, 88, 58);
 
         if (isCatalogSection()) renderCatalog(context, contentX, panelY, contentW, panelH, mouseX, mouseY);
         else if ("Inicio".equals(section)) renderHome(context, contentX, panelY, contentW, panelH, mouseX, mouseY);
@@ -186,16 +187,58 @@ public final class AetheriumFullScreen extends Screen {
             case "Perfil" -> "PERFIL DEL VIAJERO";
             default -> section.toUpperCase(Locale.ROOT);
         };
-        context.drawTextWithShadow(textRenderer, Text.literal(heading), x + 28, y + 104, GOLD);
+        int artX = x + w - 250;
+        int artY = y + 92;
+        int artH = Math.max(150, Math.min(250, h - 150));
+        drawSectionArtwork(context, artX, artY, 220, artH);
+        int textWidth = Math.max(180, w - 330);
+        context.drawTextWithShadow(textRenderer, Text.literal("✦  " + heading), x + 28, y + 104, GOLD);
+        context.fill(x + 28, y + 124, x + Math.min(w - 28, 28 + textWidth), y + 126, 0x887E79B8);
         context.drawTextWithShadow(textRenderer,
                 Text.literal("Este apartado todavía no está conectado a su módulo de servidor."),
-                x + 28, y + 132, 0xFFFFFFFF);
+                x + 28, y + 148, 0xFFFFFFFF);
         context.drawTextWithShadow(textRenderer,
                 Text.literal("No se mostrarán datos ficticios ni controles que aparenten estar operativos."),
-                x + 28, y + 154, MUTED);
+                x + 28, y + 172, MUTED);
         context.drawTextWithShadow(textRenderer,
                 Text.literal("Las fichas interactivas disponibles actualmente son Razas, Clases y Habilidades."),
-                x + 28, y + 190, 0xFFE7D7FF);
+                x + 28, y + 208, 0xFFE7D7FF);
+    }
+
+    private void drawSectionArtwork(DrawContext context, int x, int y, int width, int height) {
+        String path = switch (section) {
+            case "Razas" -> "textures/gui/profiles/race_elfo.png";
+            case "Clases" -> "textures/gui/profiles/class_guerrero.png";
+            case "Habilidades" -> "textures/gui/menus/demoniaco_integrado.png";
+            case "Misiones" -> "textures/gui/menus/europeo_integrado.png";
+            case "Facciones" -> "textures/gui/menus/chino_integrado.png";
+            case "Mundo" -> "textures/gui/menus/coreano_integrado.png";
+            case "Perfil" -> "textures/gui/profiles/race_humano.png";
+            default -> "textures/gui/menus/celestial_integrado.png";
+        };
+        boolean drawn = drawProfileImage(context, "aetherium:" + path, x, y, width, height);
+        if (drawn) {
+            context.drawBorder(x - 2, y - 2, width + 4, height + 4, GOLD);
+            context.fill(x - 2, y + height + 1, x + width + 2, y + height + 3, 0x887E79B8);
+        } else {
+            drawEmblem(context, x + (width - 42) / 2, y + (height - 42) / 2, 42,
+                    Math.max(0, SECTIONS.indexOf(section)), "✦", false);
+        }
+    }
+
+    private void drawCatalogCard(DrawContext context, AetheriumCatalogClient.Entry entry,
+                                 int x, int y, int width, int height, boolean selected,
+                                 int index, int mouseX, int mouseY) {
+        drawButton(context, x, y, width, height, "", selected, mouseX, mouseY);
+        int iconX = x + 7, iconY = y + 5, iconSize = height - 10;
+        boolean hasPortrait = drawProfileImage(context, entry.image(), iconX, iconY, iconSize, iconSize);
+        if (hasPortrait) context.drawBorder(iconX, iconY, iconSize, iconSize, selected ? GOLD : 0xFF766A8A);
+        else drawEmblem(context, iconX + 2, iconY + 2, iconSize - 4, index, "✦", selected);
+        int color = selected ? GOLD : 0xFFF0EAF7;
+        context.drawTextWithShadow(textRenderer,
+                Text.literal(textRenderer.trimToWidth(entry.name(), width - iconSize - 34)),
+                x + iconSize + 18, y + height / 2 - 4, color);
+        if (selected) context.fill(x + width - 4, y + 5, x + width - 2, y + height - 5, GOLD);
     }
 
     private void renderCatalog(DrawContext context, int x, int y, int w, int h, int mx, int my) {
@@ -218,7 +261,8 @@ public final class AetheriumFullScreen extends Screen {
             int local = i - start;
             int bx = x + 22 + (local % cols) * (cardW + gap);
             int by = y + 76 + (local / cols) * (cardH + 9);
-            drawButton(context, bx, by, cardW, cardH, entry.name(), entry.id().equals(selectedId), mx, my);
+            drawCatalogCard(context, entry, bx, by, cardW, cardH,
+                    entry.id().equals(selectedId), i, mx, my);
         }
         AetheriumCatalogClient.Entry selected = selectedEntry(items);
         int detailY = y + 76 + ((end - start + 1) / 2) * (cardH + 9) + 10;
@@ -263,6 +307,21 @@ public final class AetheriumFullScreen extends Screen {
             context.drawTextWithShadow(textRenderer, Text.literal("Rueda del ratón: recorrer fichas (" + (start + 1) + "-" + end + " / " + items.size() + ")"),
                     x + 26, y + h - 13, MUTED);
         }
+    }
+
+    private void drawCatalogCard(DrawContext context, AetheriumCatalogClient.Entry entry,
+                                 int x, int y, int width, int height, boolean selected,
+                                 int index, int mouseX, int mouseY) {
+        drawButton(context, x, y, width, height, "", selected, mouseX, mouseY);
+        int iconX = x + 7, iconY = y + 5, iconSize = height - 10;
+        boolean hasPortrait = drawProfileImage(context, entry.image(), iconX, iconY, iconSize, iconSize);
+        if (hasPortrait) context.drawBorder(iconX, iconY, iconSize, iconSize, selected ? GOLD : 0xFF766A8A);
+        else drawEmblem(context, iconX + 2, iconY + 2, iconSize - 4, index, "✦", selected);
+        int color = selected ? GOLD : 0xFFF0EAF7;
+        context.drawTextWithShadow(textRenderer,
+                Text.literal(textRenderer.trimToWidth(entry.name(), width - iconSize - 34)),
+                x + iconSize + 18, y + height / 2 - 4, color);
+        if (selected) context.fill(x + width - 4, y + 5, x + width - 2, y + height - 5, GOLD);
     }
 
     private boolean drawProfileImage(DrawContext context, String resource, int x, int y, int width, int height) {
@@ -329,6 +388,10 @@ public final class AetheriumFullScreen extends Screen {
         c.fill(x, y + h - 2, x + w, y + h, edge);
         c.fill(x, y, x + 2, y + h, edge);
         c.fill(x + w - 2, y, x + w, y + h, edge);
+        if (hover || active) {
+            c.fill(x + 3, y + 3, x + 5, y + h - 3, GOLD);
+            c.fill(x + 5, y + 3, x + w - 5, y + 4, 0x667E79B8);
+        }
         c.drawTextWithShadow(textRenderer, Text.literal(label), x + 12, y + h / 2 - 4, text);
     }
 
