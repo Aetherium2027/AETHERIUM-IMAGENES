@@ -68,3 +68,9 @@
 - Retirado el panel lateral «Crónica del viajero» que reducía y obstruía el espacio de los menús.
 - Ampliado el panel principal hasta el margen derecho seguro.
 - Cierre accesible desde la cabecera y mediante ESC.
+
+ 
+## 0.3.17
+- Decoración de navegación con emblemas y acentos cromáticos por sección.
+- Tarjetas de inicio con medallones gráficos y subtítulos informativos.
+- Separadores ornamentales en la portada.
