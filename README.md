@@ -48,3 +48,13 @@ En 0.3.17, los apartados Misiones, Facciones, Mundo y Perfil ya no reutilizan po
 - Navegación desde el inventario hacia Razas, Clases, Habilidades, Misiones, Facciones, Mundo y Perfil.
 - Con GUI-MOD instalado, el registro de rutas delega la pantalla inicial al inventario personalizado.
 - No se duplica ni simula el inventario: los objetos siguen siendo los del jugador y el servidor conserva la autoridad.
+
+
+## Paquete de arte: 30 recursos PNG
+
+Se añadió un catálogo estructurado con 30 recursos planificados, sus rutas exactas, prompts y dimensiones de exportación:
+
+- `docs/ART-PROMPTS-30.md`: prompts individuales y reglas de exportación.
+- `src/main/resources/assets/aetherium/textures/gui/asset-catalog-30.json`: manifiesto legible por herramientas con tipo, estilo, ruta y estado de cada recurso.
+
+Distribución: 15 fondos, 10 personajes, 3 decoraciones y 2 láminas de iconos. **Este cambio registra el catálogo; no incluye imágenes PNG generadas.** Los recursos se marcarán como generados solo después de producir y verificar cada archivo.
