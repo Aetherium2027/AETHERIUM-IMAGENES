@@ -1,3 +1,8 @@
+## 0.3.15
+- Corrige la navegación de apartados sin catálogo: Misiones, Facciones, Mundo y Perfil ya no vuelven a dibujar la pantalla Inicio.
+- Muestra un estado honesto de integración pendiente en lugar de presentar controles ficticios.
+- Sincroniza la versión visible del menú con el artefacto 0.3.15.
+
 ## 0.3.14
 - Evita cuadros de sustitución cuando falta un icono opcional; conserva únicamente el nombre de la evolución.
 - Mantiene el renderizado de los 62 iconos recuperados cuando está instalado Aetherium Visual Assets.
