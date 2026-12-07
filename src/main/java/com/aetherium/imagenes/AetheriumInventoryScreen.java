@@ -39,10 +39,7 @@ public final class AetheriumInventoryScreen extends InventoryScreen {
             int py = Math.floorMod(i * 113 + 29, Math.max(1, height));
             context.fill(px, py, px + 2, py + 2, 0x557E79B8);
         }
-        context.fill(0, 0, width, 58, 0xF20E1020);
-        // Yellow horizontal divider removed to keep the character navigation unobstructed.
-        context.drawTextWithShadow(textRenderer, Text.literal("✦ AETHERIUM"), 22, 18, GOLD);
-        context.drawTextWithShadow(textRenderer, Text.literal("NEXUS DEL JUGADOR  •  INVENTARIO"), 22, 36, MUTED);
+        // Branding, version/header strip and its divider are intentionally omitted.
 
         // Decorative side panels stay outside the real inventory slot area.
         int sideW = Math.max(110, Math.min(190, (width - 260) / 2));
