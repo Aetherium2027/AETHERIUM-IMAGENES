@@ -59,12 +59,12 @@ public final class AetheriumFullScreen extends Screen {
         context.fill(0, 57, w, 59, 0xFFE8C77A);
         context.drawTextWithShadow(textRenderer, Text.literal("✦ AETHERIUM"), 24, 20, GOLD);
         context.drawTextWithShadow(textRenderer, Text.literal("Más allá del cielo, incluso los dioses caen"), 170, 22, MUTED);
-        context.drawTextWithShadow(textRenderer, Text.literal("INTERFAZ  0.3.18"), w - 252, 22, GOLD);
+        context.drawTextWithShadow(textRenderer, Text.literal("INTERFAZ  0.3.20"), w - 252, 22, GOLD);
         drawButton(context, w - 142, 12, 120, 32, "Cerrar", false, mouseX, mouseY);
 
         int railW = 172;
-        context.fill(0, 59, railW, h - 34, 0xF0101221);
-        context.fill(railW - 2, 59, railW, h - 34, 0xFF725E48);
+        context.fill(0, 59, railW, h, 0xF0101221);
+        context.fill(railW - 2, 59, railW, h, 0xFF725E48);
         int navY = 88;
         for (String item : SECTIONS) {
             drawNavigationItem(context, 18, navY, railW - 36, 38, item, item.equals(section), mouseX, mouseY);
@@ -74,7 +74,7 @@ public final class AetheriumFullScreen extends Screen {
         int contentX = railW + 22;
         int contentW = Math.max(160, w - contentX - 22);
         int panelY = 82;
-        int panelH = h - 132;
+        int panelH = Math.max(180, h - 90);
         if (!AetheriumPackAdapter.tryPanel(context, contentX, panelY, contentW, panelH)) {
             context.fill(contentX, panelY, contentX + contentW, panelY + panelH, PANEL);
             context.fill(contentX, panelY, contentX + contentW, panelY + 2, GOLD);
@@ -87,9 +87,6 @@ public final class AetheriumFullScreen extends Screen {
         else if ("Inicio".equals(section)) renderHome(context, contentX, panelY, contentW, panelH, mouseX, mouseY);
         else renderSectionPlaceholder(context, contentX, panelY, contentW, panelH);
 
-        context.fill(0, h - 34, w, h, 0xFF111322);
-        context.drawTextWithShadow(textRenderer, Text.literal("AETHERIUM  •  El mundo decidirá qué hacer contigo."), 18, h - 22, MUTED);
-        context.drawTextWithShadow(textRenderer, Text.literal("A + E  Abrir  •  ESC  Cerrar"), w - 190, h - 22, GOLD);
         super.render(context, mouseX, mouseY, delta);
     }
 
