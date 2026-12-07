@@ -247,9 +247,8 @@ public final class AetheriumFullScreen extends Screen {
             boolean available = client != null && client.getResourceManager().getResource(icon).isPresent();
             if (tileX + tileWidth > x + maxWidth) { tileX = x; tileY += 27; if (tileY + 24 > maxY) break; }
             if (available) context.drawTexture(RenderLayer::getGuiTextured, icon, tileX, tileY, 0, 0, 20, 20, 64, 64, 0xFFFFFFFF);
-            else { context.fill(tileX, tileY, tileX + 20, tileY + 20, 0xFF29263A); context.drawBorder(tileX, tileY, 20, 20, 0xFF756A84); }
-            String label = textRenderer.trimToWidth(displayName, tileWidth - 26);
-            context.drawTextWithShadow(textRenderer, Text.literal(label), tileX + 25, tileY + 6, available ? 0xFFE7E1EF : MUTED);
+            String label = textRenderer.trimToWidth(displayName, tileWidth - (available ? 26 : 6));
+            context.drawTextWithShadow(textRenderer, Text.literal(label), tileX + (available ? 25 : 0), tileY + 6, available ? 0xFFE7E1EF : MUTED);
             tileX += tileWidth;
         }
     }
