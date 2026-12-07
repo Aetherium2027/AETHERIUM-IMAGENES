@@ -67,7 +67,7 @@ public final class AetheriumFullScreen extends Screen {
         context.fill(railW - 2, 59, railW, h - 34, 0xFF725E48);
         int navY = 88;
         for (String item : SECTIONS) {
-            drawButton(context, 18, navY, railW - 36, 38, item, item.equals(section), mouseX, mouseY);
+            drawNavigationItem(context, 18, navY, railW - 36, 38, item, item.equals(section), mouseX, mouseY);
             navY += 48;
         }
 
@@ -103,10 +103,16 @@ public final class AetheriumFullScreen extends Screen {
         for (int i = 0; i < cards.length; i++) {
             int bx = x + 24 + (i % 3) * (cardW + gap);
             int by = y + 148 + (i / 3) * (cardH + 16);
-            drawButton(context, bx, by, cardW, cardH, sigils[i] + "   " + cards[i], false, mx, my);
+            drawButton(context, bx, by, cardW, cardH, "", false, mx, my);
+            drawEmblem(context, bx + 12, by + 17, 42, i, sigils[i], false);
+            context.drawTextWithShadow(textRenderer, Text.literal(cards[i].toUpperCase()),
+                    bx + 66, by + 34, 0xFFF0EAF7);
+            context.drawTextWithShadow(textRenderer, Text.literal(homeCardSubtitle(i)),
+                    bx + 66, by + 49, MUTED);
         }
 
         context.drawTextWithShadow(textRenderer, Text.literal("ESTILOS GRÁFICOS REUTILIZADOS"), x + 24, y + 344, GOLD);
+        context.fill(x + 24, y + 359, x + w - 24, y + 360, 0x887E79B8);
         String[] styleNames = {"Celestial", "Oriental", "Coreano", "Abismal", "Europeo", "Japonés"};
         String[] textureNames = {"celestial_integrado.png", "chino_integrado.png", "coreano_integrado.png",
                 "demoniaco_integrado.png", "europeo_integrado.png", "japones_integrado.png"};
@@ -127,6 +133,41 @@ public final class AetheriumFullScreen extends Screen {
                 context.drawTextWithShadow(textRenderer, Text.literal(styleNames[i]), bx, by + previewH + 4, MUTED);
             }
         }
+    }
+
+    private void drawNavigationItem(DrawContext context, int x, int y, int w, int h,
+                                    String label, boolean active, int mx, int my) {
+        drawButton(context, x, y, w, h, "", active, mx, my);
+        int index = SECTIONS.indexOf(label);
+        String[] glyphs = {"✦", "◇", "⚔", "✧", "▤", "♜", "◎", "◉"};
+        drawEmblem(context, x + 7, y + 6, 26, Math.max(0, index),
+                glyphs[Math.max(0, index)], active);
+        context.drawTextWithShadow(textRenderer, Text.literal(label), x + 42, y + 15,
+                active ? GOLD : 0xFFE2DEEA);
+    }
+
+    private void drawEmblem(DrawContext context, int x, int y, int size, int index,
+                            String glyph, boolean active) {
+        int[] accents = {0xFFBFA4F2, 0xFF72C9B5, 0xFFE5B96C, 0xFF91A9E8,
+                0xFFC88B9F, 0xFF78B7C9, 0xFFD5A7E8, 0xFFE8C77A};
+        int accent = active ? GOLD : accents[Math.floorMod(index, accents.length)];
+        context.fill(x, y, x + size, y + size, 0xE91B1A2D);
+        context.fill(x, y, x + size, y + 2, accent);
+        context.fill(x, y + size - 2, x + size, y + size, accent);
+        context.fill(x, y, x + 2, y + size, accent);
+        context.fill(x + size - 2, y, x + size, y + size, accent);
+        context.drawCenteredTextWithShadow(textRenderer, glyph, x + size / 2, y + size / 2 - 4, accent);
+    }
+
+    private String homeCardSubtitle(int index) {
+        return switch (index) {
+            case 0 -> "Linajes y orígenes";
+            case 1 -> "Caminos de combate";
+            case 2 -> "Técnicas y poderes";
+            case 3 -> "Contratos y aventuras";
+            case 4 -> "Órdenes y alianzas";
+            default -> "Regiones y dimensiones";
+        };
     }
 
     private void renderSectionPlaceholder(DrawContext context, int x, int y, int w, int h) {
