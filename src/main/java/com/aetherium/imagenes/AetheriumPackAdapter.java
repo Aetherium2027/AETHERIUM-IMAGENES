@@ -12,7 +12,7 @@ public final class AetheriumPackAdapter {
     private static final Method PANEL = find("panel", DrawContext.class,
             int.class, int.class, int.class, int.class);
     private static final Method BUTTON = find("button", DrawContext.class, TextRenderer.class,
-            int.class, int.class, int.class, int.class, Text.class, boolean.class, int.class, int.class);
+            int.class, int.class, int.class, int.class, Text.class, boolean.class, boolean.class, int.class, int.class);
 
     private AetheriumPackAdapter() { }
 
@@ -38,11 +38,11 @@ public final class AetheriumPackAdapter {
 
     public static boolean tryButton(DrawContext context, TextRenderer textRenderer,
                                     int x, int y, int width, int height, Text label,
-                                    boolean selected, int mouseX, int mouseY) {
+                                    boolean selected, boolean enabled, int mouseX, int mouseY) {
         if (BUTTON == null) return false;
         try {
             BUTTON.invoke(null, context, textRenderer, x, y, width, height,
-                    label, selected, mouseX, mouseY);
+                    label, selected, enabled, mouseX, mouseY);
             // A successful invocation means the shared renderer drew the button;
             // hover state is visual only and must not trigger a second fallback draw.
             return true;
