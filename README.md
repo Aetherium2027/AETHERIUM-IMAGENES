@@ -4,7 +4,7 @@ Mod Fabric cliente 1.21.4 / Java 21 para el catálogo visual: iconos originales,
 
 Cada raza, clase, habilidad, rango, divinidad, facción, criatura, montura y profesión tendrá identidad gráfica propia. PNG transparente con variantes normal, hover, seleccionado, bloqueado y desactivado. No usar objetos vanilla como sustitutos de logotipos.
 
-Versión actual: `0.3.17`.
+Versión actual: `0.3.18`.
 
 Los retratos de razas y clases se sirven desde `Aetherium-Visual-Assets-0.1.0.jar` (mod complementario opcional). Debe instalarse junto a este mod para cargar `aetherium:textures/gui/profiles/`. Los 62 iconos de evolución se muestran en las fichas de clase cuando el recurso está instalado; si falta, la interfaz conserva el nombre y no inventa una imagen. Los iconos de habilidades también están disponibles en el paquete complementario.
 
@@ -32,3 +32,10 @@ En 0.3.17, los apartados Misiones, Facciones, Mundo y Perfil ya no reutilizan po
 - Añadidos emblemas gráficos diferenciados para las ocho secciones de navegación.
 - Tarjetas del inicio ahora incluyen medallones, títulos y subtítulos, con jerarquía visual consistente.
 - Conservadas las ilustraciones de estilos reutilizados y las fichas gráficas del catálogo.
+
+
+### 0.3.18 — Arte y fichas visuales
+- Cada ficha de catálogo muestra su retrato o icono configurado en la tarjeta, además del retrato ampliado en el detalle.
+- Los apartados muestran una ilustración temática contextual (raza, clase, misión, facción, mundo o perfil) cuando el paquete de assets está instalado.
+- Añadido marco y acento visual a la selección activa; los estados hover y seleccionado conservan contraste.
+- Las imágenes opcionales mantienen 95–100% de opacidad y el fallback usa emblemas propios sin inventar retratos.
