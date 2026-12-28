@@ -1,12 +1,12 @@
-name: Build
+name: Build AETHERIUM IMAGENES 26.4.1 - Java 25
 on:
   push:
-    branches: [ main ]
+    branches: [ main, 'migration/**' ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, 'migration/**' ]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,16 +15,45 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.12'
+          gradle-version: '9.9.4'
+      - name: Migrate Fabric sources from Yarn to Mojang mappings
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -f .migration/mappings-migrated.txt ]]; then
+            echo "Mappings already migrated."
+            exit 0
+          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("gradle.properties")
+          s = p.read_text().replace("minecraft_version=26.4.1", "minecraft_version=1.21.4")
+          s = s.replace("loader_version=0.20.1", "loader_version=0.16.10")
+          s = s.replace("fabric_version=0.170.1+26.4.1", "fabric_version=0.119.2+1.21.4")
+          p.write_text(s + "\nyarn_mappings=1.21.4+build.8\n")
+          p = Path("build.gradle")
+          s = p.read_text().replace("net.fabricmc.fabric-loom", "fabric-loom").replace("1.20-SNAPSHOT", "1.15-SNAPSHOT")
+          s = s.replace('    minecraft "com.mojang:minecraft:${project.minecraft_version}"\n', '    minecraft "com.mojang:minecraft:${project.minecraft_version}"\n    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"\n')
+          p.write_text(s)
+          PY
+          gradle migrateMappings --mappings "net.minecraft:mappings:1.21.4" --overrideInputsIHaveABackup --no-daemon
+          git checkout -- gradle.properties build.gradle
+          mkdir -p .migration
+          printf 'Migrated Fabric sources to Mojang mappings for Minecraft 26.4.1.\n' > .migration/mappings-migrated.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/main/java .migration/mappings-migrated.txt
+          git commit -m "chore: migrate Fabric sources to Mojang mappings" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}"
       - name: Build Fabric mod
         run: gradle --no-daemon clean build
       - name: Stage runtime JAR only
         run: |
           mkdir -p dist
-          find build/libs -maxdepth 1 -type f -name 'aetherium-imagenes-*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' -exec cp {} dist/ \;
+          find build/libs -maxdepth 1 -type f -name 'aetherium-imagenes-*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' -exec cp {} dist/ \\;
           test -n "$(find dist -maxdepth 1 -name '*.jar' -print -quit)"
       - uses: actions/upload-artifact@v4
         with:
