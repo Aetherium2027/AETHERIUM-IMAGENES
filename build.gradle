@@ -13,6 +13,7 @@ dependencies {
     annotationProcessor "org.spongepowered:mixin:0.8.5:processor"
 }
 loom {
+    useLegacyMixinAp = true
     mixin { defaultRefmapName = "aetherium_imagenes-refmap.json" }
 }
 processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand(version: project.version) } }
