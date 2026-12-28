@@ -1,4 +1,4 @@
-plugins { id 'fabric-loom' version '1.9.2' }
+plugins { id 'net.fabricmc.fabric-loom' version "1.20-SNAPSHOT" }
 version = project.mod_version
 group = project.maven_group
 base { archivesName = project.archives_base_name }
@@ -7,19 +7,16 @@ repositories {
     maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
 }
 dependencies {
- minecraft "com.mojang:minecraft:${project.minecraft_version}"
- mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
- modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
- modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
- annotationProcessor "org.spongepowered:mixin:0.8.5:processor"
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    annotationProcessor "org.spongepowered:mixin:0.8.5:processor"
 }
 loom {
-    mixin {
-        defaultRefmapName = "aetherium_imagenes-refmap.json"
-    }
+    mixin { defaultRefmapName = "aetherium_imagenes-refmap.json" }
 }
 processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand(version: project.version) } }
-java { toolchain { languageVersion = JavaLanguageVersion.of(21) }; withSourcesJar() }
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) }; withSourcesJar() }
 
 tasks.register('assembleLegacyMenuAssets') {
     inputs.dir('src/main/legacy-assets/chunks')
