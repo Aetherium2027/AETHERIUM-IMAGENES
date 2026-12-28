@@ -6,8 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import net.minecraft.client.MinecraftClient;
-
+import net.minecraft.client.Minecraft;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -35,8 +34,8 @@ public final class AetheriumCatalogClient {
 
     public static void request() {
         LAST_SELECTION_ACCEPTED = null;
-        MinecraftClient client = MinecraftClient.getInstance();
-        if (client.getNetworkHandler() == null) { LAST_RESULT = "No estás conectado a un servidor."; return; }
+        Minecraft client = Minecraft.getInstance();
+        if (client.getConnection() == null) { LAST_RESULT = "No estás conectado a un servidor."; return; }
         if (!ClientPlayNetworking.canSend(AetheriumCatalogPayload.ID)) { LAST_RESULT = "El servidor no tiene el canal de datos AETHERIUM activo."; return; }
         synchronized (CATALOG) { CATALOG.clear(); }
         COMPLETE.clear();
@@ -56,8 +55,8 @@ public final class AetheriumCatalogClient {
 
     public static void requestSelection(String category, String id) {
         if (!List.of("races", "classes", "skills").contains(category) || id == null || id.isBlank()) return;
-        MinecraftClient client = MinecraftClient.getInstance();
-        if (client.getNetworkHandler() == null || !ClientPlayNetworking.canSend(AetheriumCatalogPayload.ID)) {
+        Minecraft client = Minecraft.getInstance();
+        if (client.getConnection() == null || !ClientPlayNetworking.canSend(AetheriumCatalogPayload.ID)) {
             LAST_RESULT = "No hay conexión con el servidor para solicitar la selección.";
             return;
         }

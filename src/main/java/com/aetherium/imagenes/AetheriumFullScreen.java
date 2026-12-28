@@ -1,15 +1,14 @@
 package com.aetherium.imagenes;
 
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.render.RenderLayer;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
-
 import java.io.DataInputStream;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import java.util.Locale;
 import java.text.Normalizer;
 
@@ -35,7 +34,7 @@ public final class AetheriumFullScreen extends Screen {
     }
 
     public AetheriumFullScreen(Screen parent, String initialSection) {
-        super(Text.literal("AETHERIUM"));
+        super(Component.literal("AETHERIUM"));
         this.parent = parent;
         this.section = initialSection == null ? "Inicio" : initialSection;
     }
@@ -46,7 +45,7 @@ public final class AetheriumFullScreen extends Screen {
     }
 
     @Override
-    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+    public void render(GuiGraphics context, int mouseX, int mouseY, float delta) {
         int w = width;
         int h = height;
         context.fillGradient(0, 0, w, h, 0xFF17162B, 0xFF090B16);
@@ -57,9 +56,9 @@ public final class AetheriumFullScreen extends Screen {
         }
         context.fill(0, 0, w, 58, 0xFF111322);
         context.fill(0, 57, w, 59, 0xFFE8C77A);
-        context.drawTextWithShadow(textRenderer, Text.literal("✦ AETHERIUM"), 24, 20, GOLD);
-        context.drawTextWithShadow(textRenderer, Text.literal("Más allá del cielo, incluso los dioses caen"), 170, 22, MUTED);
-        context.drawTextWithShadow(textRenderer, Text.literal("INTERFAZ  0.3.18"), w - 252, 22, GOLD);
+        context.drawString(font, Component.literal("✦ AETHERIUM"), 24, 20, GOLD);
+        context.drawString(font, Component.literal("Más allá del cielo, incluso los dioses caen"), 170, 22, MUTED);
+        context.drawString(font, Component.literal("INTERFAZ  0.3.18"), w - 252, 22, GOLD);
         drawButton(context, w - 142, 12, 120, 32, "Cerrar", false, mouseX, mouseY);
 
         int railW = 172;
@@ -79,8 +78,8 @@ public final class AetheriumFullScreen extends Screen {
             context.fill(contentX, panelY, contentX + contentW, panelY + panelH, PANEL);
             context.fill(contentX, panelY, contentX + contentW, panelY + 2, GOLD);
         }
-        context.drawTextWithShadow(textRenderer, Text.literal(section.toUpperCase()), contentX + 22, panelY + 18, GOLD);
-        context.drawTextWithShadow(textRenderer, Text.literal(sectionSubtitle()), contentX + 22, panelY + 38, MUTED);
+        context.drawString(font, Component.literal(section.toUpperCase()), contentX + 22, panelY + 18, GOLD);
+        context.drawString(font, Component.literal(sectionSubtitle()), contentX + 22, panelY + 38, MUTED);
         if (isCatalogSection()) drawSectionArtwork(context, contentX + contentW - 112, panelY + 8, 88, 58);
 
         if (isCatalogSection()) renderCatalog(context, contentX, panelY, contentW, panelH, mouseX, mouseY);
@@ -88,14 +87,14 @@ public final class AetheriumFullScreen extends Screen {
         else renderSectionPlaceholder(context, contentX, panelY, contentW, panelH);
 
         context.fill(0, h - 34, w, h, 0xFF111322);
-        context.drawTextWithShadow(textRenderer, Text.literal("AETHERIUM  •  El mundo decidirá qué hacer contigo."), 18, h - 22, MUTED);
-        context.drawTextWithShadow(textRenderer, Text.literal("A + E  Abrir  •  ESC  Cerrar"), w - 190, h - 22, GOLD);
+        context.drawString(font, Component.literal("AETHERIUM  •  El mundo decidirá qué hacer contigo."), 18, h - 22, MUTED);
+        context.drawString(font, Component.literal("A + E  Abrir  •  ESC  Cerrar"), w - 190, h - 22, GOLD);
         super.render(context, mouseX, mouseY, delta);
     }
 
-    private void renderHome(DrawContext context, int x, int y, int w, int h, int mx, int my) {
-        context.drawTextWithShadow(textRenderer, Text.literal("Bienvenido a un mundo que no espera por nadie."), x + 24, y + 86, 0xFFFFFFFF);
-        context.drawTextWithShadow(textRenderer, Text.literal("Explora tus posibilidades. Cada emblema abre su propio apartado."), x + 24, y + 108, MUTED);
+    private void renderHome(GuiGraphics context, int x, int y, int w, int h, int mx, int my) {
+        context.drawString(font, Component.literal("Bienvenido a un mundo que no espera por nadie."), x + 24, y + 86, 0xFFFFFFFF);
+        context.drawString(font, Component.literal("Explora tus posibilidades. Cada emblema abre su propio apartado."), x + 24, y + 108, MUTED);
         String[] cards = {"Razas", "Clases", "Habilidades", "Misiones", "Facciones", "Mundo"};
         String[] sigils = {"◇", "⚔", "✧", "▤", "♜", "◎"};
         int gap = 14;
@@ -112,15 +111,15 @@ public final class AetheriumFullScreen extends Screen {
             };
             boolean portraitDrawn = !portrait.isBlank()
                     && drawProfileImage(context, portrait, bx + 10, by + 10, 54, 58);
-            if (portraitDrawn) context.drawBorder(bx + 10, by + 10, 54, 58, GOLD);
+            if (portraitDrawn) context.renderOutline(bx + 10, by + 10, 54, 58, GOLD);
             else drawEmblem(context, bx + 12, by + 17, 42, i, sigils[i], false);
-            context.drawTextWithShadow(textRenderer, Text.literal(cards[i].toUpperCase()),
+            context.drawString(font, Component.literal(cards[i].toUpperCase()),
                     bx + (portraitDrawn ? 72 : 66), by + 34, 0xFFF0EAF7);
-            context.drawTextWithShadow(textRenderer, Text.literal(homeCardSubtitle(i)),
+            context.drawString(font, Component.literal(homeCardSubtitle(i)),
                     bx + (portraitDrawn ? 72 : 66), by + 49, MUTED);
         }
 
-        context.drawTextWithShadow(textRenderer, Text.literal("ESTILOS GRÁFICOS REUTILIZADOS"), x + 24, y + 344, GOLD);
+        context.drawString(font, Component.literal("ESTILOS GRÁFICOS REUTILIZADOS"), x + 24, y + 344, GOLD);
         context.fill(x + 24, y + 359, x + w - 24, y + 360, 0x887E79B8);
         String[] styleNames = {"Celestial", "Oriental", "Coreano", "Abismal", "Europeo", "Japonés"};
         String[] textureNames = {"celestial_integrado.png", "chino_integrado.png", "coreano_integrado.png",
@@ -132,30 +131,30 @@ public final class AetheriumFullScreen extends Screen {
         for (int i = 0; i < styleNames.length; i++) {
             int bx = x + 24 + (i % 3) * (previewW + 12);
             int by = y + 366 + (i / 3) * 104;
-            Identifier texture = Identifier.of("aetherium", "textures/gui/menus/" + textureNames[i]);
-            var resource = client == null ? java.util.Optional.<net.minecraft.resource.Resource>empty()
-                    : client.getResourceManager().getResource(texture);
+            ResourceLocation texture = ResourceLocation.fromNamespaceAndPath("aetherium", "textures/gui/menus/" + textureNames[i]);
+            var resource = minecraft == null ? java.util.Optional.<net.minecraft.server.packs.resources.Resource>empty()
+                    : minecraft.getResourceManager().getResource(texture);
             if (resource.isPresent()) {
-                context.drawTexture(RenderLayer::getGuiTextured, texture, bx, by, 0, 0,
+                context.blit(RenderType::guiTextured, texture, bx, by, 0, 0,
                         previewW, previewH, textureWidths[i], textureHeights[i], 0xFFFFFFFF);
-                context.drawBorder(bx, by, previewW, previewH, GOLD);
-                context.drawTextWithShadow(textRenderer, Text.literal(styleNames[i]), bx, by + previewH + 4, MUTED);
+                context.renderOutline(bx, by, previewW, previewH, GOLD);
+                context.drawString(font, Component.literal(styleNames[i]), bx, by + previewH + 4, MUTED);
             }
         }
     }
 
-    private void drawNavigationItem(DrawContext context, int x, int y, int w, int h,
+    private void drawNavigationItem(GuiGraphics context, int x, int y, int w, int h,
                                     String label, boolean active, int mx, int my) {
         drawButton(context, x, y, w, h, "", active, mx, my);
         int index = SECTIONS.indexOf(label);
         String[] glyphs = {"✦", "◇", "⚔", "✧", "▤", "♜", "◎", "◉"};
         drawEmblem(context, x + 7, y + 6, 26, Math.max(0, index),
                 glyphs[Math.max(0, index)], active);
-        context.drawTextWithShadow(textRenderer, Text.literal(label), x + 42, y + 15,
+        context.drawString(font, Component.literal(label), x + 42, y + 15,
                 active ? GOLD : 0xFFE2DEEA);
     }
 
-    private void drawEmblem(DrawContext context, int x, int y, int size, int index,
+    private void drawEmblem(GuiGraphics context, int x, int y, int size, int index,
                             String glyph, boolean active) {
         int[] accents = {0xFFBFA4F2, 0xFF72C9B5, 0xFFE5B96C, 0xFF91A9E8,
                 0xFFC88B9F, 0xFF78B7C9, 0xFFD5A7E8, 0xFFE8C77A};
@@ -165,7 +164,7 @@ public final class AetheriumFullScreen extends Screen {
         context.fill(x, y + size - 2, x + size, y + size, accent);
         context.fill(x, y, x + 2, y + size, accent);
         context.fill(x + size - 2, y, x + size, y + size, accent);
-        context.drawCenteredTextWithShadow(textRenderer, glyph, x + size / 2, y + size / 2 - 4, accent);
+        context.drawCenteredString(font, glyph, x + size / 2, y + size / 2 - 4, accent);
     }
 
     private String homeCardSubtitle(int index) {
@@ -179,7 +178,7 @@ public final class AetheriumFullScreen extends Screen {
         };
     }
 
-    private void renderSectionPlaceholder(DrawContext context, int x, int y, int w, int h) {
+    private void renderSectionPlaceholder(GuiGraphics context, int x, int y, int w, int h) {
         String heading = switch (section) {
             case "Misiones" -> "CONTRATOS Y AVENTURAS";
             case "Facciones" -> "ÓRDENES Y ALIANZAS";
@@ -192,20 +191,20 @@ public final class AetheriumFullScreen extends Screen {
         int artH = Math.max(150, Math.min(250, h - 150));
         drawSectionArtwork(context, artX, artY, 220, artH);
         int textWidth = Math.max(180, w - 330);
-        context.drawTextWithShadow(textRenderer, Text.literal("✦  " + heading), x + 28, y + 104, GOLD);
+        context.drawString(font, Component.literal("✦  " + heading), x + 28, y + 104, GOLD);
         context.fill(x + 28, y + 124, x + Math.min(w - 28, 28 + textWidth), y + 126, 0x887E79B8);
-        context.drawTextWithShadow(textRenderer,
-                Text.literal("Este apartado todavía no está conectado a su módulo de servidor."),
+        context.drawString(font,
+                Component.literal("Este apartado todavía no está conectado a su módulo de servidor."),
                 x + 28, y + 148, 0xFFFFFFFF);
-        context.drawTextWithShadow(textRenderer,
-                Text.literal("No se mostrarán datos ficticios ni controles que aparenten estar operativos."),
+        context.drawString(font,
+                Component.literal("No se mostrarán datos ficticios ni controles que aparenten estar operativos."),
                 x + 28, y + 172, MUTED);
-        context.drawTextWithShadow(textRenderer,
-                Text.literal("Las fichas interactivas disponibles actualmente son Razas, Clases y Habilidades."),
+        context.drawString(font,
+                Component.literal("Las fichas interactivas disponibles actualmente son Razas, Clases y Habilidades."),
                 x + 28, y + 208, 0xFFE7D7FF);
     }
 
-    private void drawSectionArtwork(DrawContext context, int x, int y, int width, int height) {
+    private void drawSectionArtwork(GuiGraphics context, int x, int y, int width, int height) {
         String path = switch (section) {
             case "Razas" -> "textures/gui/profiles/race_elfo.png";
             case "Clases" -> "textures/gui/profiles/class_guerrero.png";
@@ -218,7 +217,7 @@ public final class AetheriumFullScreen extends Screen {
         };
         boolean drawn = drawProfileImage(context, "aetherium:" + path, x, y, width, height);
         if (drawn) {
-            context.drawBorder(x - 2, y - 2, width + 4, height + 4, GOLD);
+            context.renderOutline(x - 2, y - 2, width + 4, height + 4, GOLD);
             context.fill(x - 2, y + height + 1, x + width + 2, y + height + 3, 0x887E79B8);
         } else {
             drawEmblem(context, x + (width - 42) / 2, y + (height - 42) / 2, 42,
@@ -226,22 +225,22 @@ public final class AetheriumFullScreen extends Screen {
         }
     }
 
-    private void drawCatalogCard(DrawContext context, AetheriumCatalogClient.Entry entry,
+    private void drawCatalogCard(GuiGraphics context, AetheriumCatalogClient.Entry entry,
                                  int x, int y, int width, int height, boolean selected,
                                  int index, int mouseX, int mouseY) {
         drawButton(context, x, y, width, height, "", selected, mouseX, mouseY);
         int iconX = x + 7, iconY = y + 5, iconSize = height - 10;
         boolean hasPortrait = drawProfileImage(context, entry.image(), iconX, iconY, iconSize, iconSize);
-        if (hasPortrait) context.drawBorder(iconX, iconY, iconSize, iconSize, selected ? GOLD : 0xFF766A8A);
+        if (hasPortrait) context.renderOutline(iconX, iconY, iconSize, iconSize, selected ? GOLD : 0xFF766A8A);
         else drawEmblem(context, iconX + 2, iconY + 2, iconSize - 4, index, "✦", selected);
         int color = selected ? GOLD : 0xFFF0EAF7;
-        context.drawTextWithShadow(textRenderer,
-                Text.literal(textRenderer.trimToWidth(entry.name(), width - iconSize - 34)),
+        context.drawString(font,
+                Component.literal(font.plainSubstrByWidth(entry.name(), width - iconSize - 34)),
                 x + iconSize + 18, y + height / 2 - 4, color);
         if (selected) context.fill(x + width - 4, y + 5, x + width - 2, y + height - 5, GOLD);
     }
 
-    private void renderCatalog(DrawContext context, int x, int y, int w, int h, int mx, int my) {
+    private void renderCatalog(GuiGraphics context, int x, int y, int w, int h, int mx, int my) {
         List<AetheriumCatalogClient.Entry> items = AetheriumCatalogClient.getItems(categoryKey());
         if (selectedId.isBlank() && !items.isEmpty()) selectedId = items.get(0).id();
         int cols = 2, gap = 12, cardH = 46;
@@ -252,8 +251,8 @@ public final class AetheriumFullScreen extends Screen {
             String message = AetheriumCatalogClient.isLoaded()
                     ? "El servidor no tiene fichas configuradas en catalog.yml."
                     : "Esperando el catálogo del servidor...";
-            context.drawTextWithShadow(textRenderer, Text.literal(message), x + 28, y + 104, 0xFFFFFFFF);
-            context.drawTextWithShadow(textRenderer, Text.literal("No se mostrarán razas, clases ni habilidades inventadas por el cliente."), x + 28, y + 126, MUTED);
+            context.drawString(font, Component.literal(message), x + 28, y + 104, 0xFFFFFFFF);
+            context.drawString(font, Component.literal("No se mostrarán razas, clases ni habilidades inventadas por el cliente."), x + 28, y + 126, MUTED);
             return;
         }
         for (int i = start; i < end; i++) {
@@ -270,7 +269,7 @@ public final class AetheriumFullScreen extends Screen {
         context.fill(x + 22, detailY, x + w - 22, bottom, 0xF20D1020);
         context.fill(x + 22, detailY, x + w - 22, detailY + 2, GOLD);
         if (selected == null) return;
-        context.drawTextWithShadow(textRenderer, Text.literal(selected.name().toUpperCase()), x + 38, detailY + 12, GOLD);
+        context.drawString(font, Component.literal(selected.name().toUpperCase()), x + 38, detailY + 12, GOLD);
         int imageX = x + 38, imageY = detailY + 34, imageW = Math.min(150, Math.max(96, w / 4));
         boolean imageDrawn = drawProfileImage(context, selected.image(), imageX, imageY, imageW, Math.max(100, bottom - imageY - 16));
         int textX = imageDrawn ? imageX + imageW + 16 : imageX;
@@ -280,11 +279,11 @@ public final class AetheriumFullScreen extends Screen {
         int lineY = detailY + 68;
         if (!selected.lore().isBlank()) lineY = drawWrapped(context, selected.lore(), textX, lineY, textW, MUTED) + 3;
         if (!selected.attributes().isEmpty() && lineY < bottom - 48) {
-            context.drawTextWithShadow(textRenderer, Text.literal("ATRIBUTOS"), textX, lineY, GOLD);
+            context.drawString(font, Component.literal("ATRIBUTOS"), textX, lineY, GOLD);
             lineY += 14;
             for (Map.Entry<String, String> stat : selected.attributes().entrySet()) {
                 if (lineY > bottom - 52) break;
-                context.drawTextWithShadow(textRenderer, Text.literal(stat.getKey() + ": " + stat.getValue()), textX, lineY, 0xFFE7E1EF);
+                context.drawString(font, Component.literal(stat.getKey() + ": " + stat.getValue()), textX, lineY, 0xFFE7E1EF);
                 lineY += 13;
             }
         }
@@ -304,18 +303,18 @@ public final class AetheriumFullScreen extends Screen {
                     false, AetheriumCatalogClient.isLoaded(), mx, my);
         }
         if (items.size() > 8) {
-            context.drawTextWithShadow(textRenderer, Text.literal("Rueda del ratón: recorrer fichas (" + (start + 1) + "-" + end + " / " + items.size() + ")"),
+            context.drawString(font, Component.literal("Rueda del ratón: recorrer fichas (" + (start + 1) + "-" + end + " / " + items.size() + ")"),
                     x + 26, y + h - 13, MUTED);
         }
     }
 
-    private boolean drawProfileImage(DrawContext context, String resource, int x, int y, int width, int height) {
+    private boolean drawProfileImage(GuiGraphics context, String resource, int x, int y, int width, int height) {
         if (resource == null || resource.isBlank()) return false;
-        Identifier id = Identifier.tryParse(resource);
-        if (id == null || client == null) return false;
-        var optional = client.getResourceManager().getResource(id);
+        ResourceLocation id = ResourceLocation.tryParse(resource);
+        if (id == null || minecraft == null) return false;
+        var optional = minecraft.getResourceManager().getResource(id);
         if (optional.isEmpty()) return false;
-        try (DataInputStream in = new DataInputStream(optional.get().getInputStream())) {
+        try (DataInputStream in = new DataInputStream(optional.get().open())) {
             if (in.readLong() != 0x89504e470d0a1a0aL || in.readInt() != 13 || in.readInt() != 0x49484452) return false;
             int textureWidth = in.readInt();
             int textureHeight = in.readInt();
@@ -324,7 +323,7 @@ public final class AetheriumFullScreen extends Screen {
             int drawW = Math.max(1, Math.round(textureWidth * scale));
             int drawH = Math.max(1, Math.round(textureHeight * scale));
             // 0xF2FFFFFF = 95% opacity. Character artwork is never faded.
-            context.drawTexture(RenderLayer::getGuiTextured, id, x, y, 0, 0,
+            context.blit(RenderType::guiTextured, id, x, y, 0, 0,
                     drawW, drawH, textureWidth, textureHeight, 0xF2FFFFFF);
             return true;
         } catch (IOException | RuntimeException exception) {
@@ -333,8 +332,8 @@ public final class AetheriumFullScreen extends Screen {
         }
     }
 
-    private void drawEvolutionIcons(DrawContext context, List<String> evolutions, int x, int y, int maxWidth, int maxY) {
-        context.drawTextWithShadow(textRenderer, Text.literal("EVOLUCIONES DISPONIBLES"), x, y, GOLD);
+    private void drawEvolutionIcons(GuiGraphics context, List<String> evolutions, int x, int y, int maxWidth, int maxY) {
+        context.drawString(font, Component.literal("EVOLUCIONES DISPONIBLES"), x, y, GOLD);
         int tileY = y + 16;
         int tileX = x;
         int tileWidth = Math.max(112, Math.min(176, maxWidth / 2));
@@ -342,12 +341,12 @@ public final class AetheriumFullScreen extends Screen {
             if (tileY + 24 > maxY) break;
             String displayName = evolution.split(" · ", 2)[0].trim();
             String slug = Normalizer.normalize(displayName, Normalizer.Form.NFD).replaceAll("\\p{M}+", "").toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "_").replaceAll("^_+|_+$", "");
-            Identifier icon = Identifier.of("aetherium", "textures/gui/icons/evolutions/" + slug + ".png");
-            boolean available = client != null && client.getResourceManager().getResource(icon).isPresent();
+            ResourceLocation icon = ResourceLocation.fromNamespaceAndPath("aetherium", "textures/gui/icons/evolutions/" + slug + ".png");
+            boolean available = minecraft != null && minecraft.getResourceManager().getResource(icon).isPresent();
             if (tileX + tileWidth > x + maxWidth) { tileX = x; tileY += 27; if (tileY + 24 > maxY) break; }
-            if (available) context.drawTexture(RenderLayer::getGuiTextured, icon, tileX, tileY, 0, 0, 20, 20, 64, 64, 0xFFFFFFFF);
-            String label = textRenderer.trimToWidth(displayName, tileWidth - (available ? 26 : 6));
-            context.drawTextWithShadow(textRenderer, Text.literal(label), tileX + (available ? 25 : 0), tileY + 6, available ? 0xFFE7E1EF : MUTED);
+            if (available) context.blit(RenderType::guiTextured, icon, tileX, tileY, 0, 0, 20, 20, 64, 64, 0xFFFFFFFF);
+            String label = font.plainSubstrByWidth(displayName, tileWidth - (available ? 26 : 6));
+            context.drawString(font, Component.literal(label), tileX + (available ? 25 : 0), tileY + 6, available ? 0xFFE7E1EF : MUTED);
             tileX += tileWidth;
         }
     }
@@ -356,14 +355,14 @@ public final class AetheriumFullScreen extends Screen {
         return items.isEmpty() ? null : items.get(0);
     }
 
-    private void drawButton(DrawContext c, int x, int y, int w, int h, String label, boolean active, int mx, int my) {
+    private void drawButton(GuiGraphics c, int x, int y, int w, int h, String label, boolean active, int mx, int my) {
         drawButton(c, x, y, w, h, label, active, true, mx, my);
     }
 
-    private void drawButton(DrawContext c, int x, int y, int w, int h, String label,
+    private void drawButton(GuiGraphics c, int x, int y, int w, int h, String label,
                             boolean active, boolean enabled, int mx, int my) {
-        if (AetheriumPackAdapter.tryButton(c, textRenderer, x, y, w, h,
-                Text.literal(label), active, enabled, mx, my)) return;
+        if (AetheriumPackAdapter.tryButton(c, font, x, y, w, h,
+                Component.literal(label), active, enabled, mx, my)) return;
         boolean hover = enabled && mx >= x && mx <= x + w && my >= y && my <= y + h;
         int fill = !enabled ? 0xFF171827 : active ? 0xFF40334E : hover ? 0xFF39334A : 0xFF202236;
         int edge = !enabled ? 0xFF383344 : active || hover ? GOLD : 0xFF5B536B;
@@ -377,22 +376,22 @@ public final class AetheriumFullScreen extends Screen {
             c.fill(x + 3, y + 3, x + 5, y + h - 3, GOLD);
             c.fill(x + 5, y + 3, x + w - 5, y + 4, 0x667E79B8);
         }
-        c.drawTextWithShadow(textRenderer, Text.literal(label), x + 12, y + h / 2 - 4, text);
+        c.drawString(font, Component.literal(label), x + 12, y + h / 2 - 4, text);
     }
 
-    private int drawWrapped(DrawContext c, String value, int x, int y, int maxWidth, int color) {
+    private int drawWrapped(GuiGraphics c, String value, int x, int y, int maxWidth, int color) {
         StringBuilder line = new StringBuilder();
         int lineY = y;
         for (String word : value.split(" ")) {
             String candidate = line.isEmpty() ? word : line + " " + word;
-            if (textRenderer.getWidth(candidate) > maxWidth && !line.isEmpty()) {
-                c.drawTextWithShadow(textRenderer, Text.literal(line.toString()), x, lineY, color);
+            if (font.width(candidate) > maxWidth && !line.isEmpty()) {
+                c.drawString(font, Component.literal(line.toString()), x, lineY, color);
                 lineY += 13;
                 line = new StringBuilder(word);
             } else line = new StringBuilder(candidate);
         }
         if (!line.isEmpty()) {
-            c.drawTextWithShadow(textRenderer, Text.literal(line.toString()), x, lineY, color);
+            c.drawString(font, Component.literal(line.toString()), x, lineY, color);
             lineY += 13;
         }
         return lineY;
@@ -438,7 +437,7 @@ public final class AetheriumFullScreen extends Screen {
             }
             navY += 48;
         }
-        if (inside(mouseX, mouseY, width - 142, 12, 120, 32)) { close(); return true; }
+        if (inside(mouseX, mouseY, width - 142, 12, 120, 32)) { onClose(); return true; }
         if (mouseX >= railW + 22 && mouseX < width - 22 && mouseY >= 158) {
             if (isCatalogSection()) {
                 List<AetheriumCatalogClient.Entry> items = AetheriumCatalogClient.getItems(categoryKey());
@@ -500,19 +499,19 @@ public final class AetheriumFullScreen extends Screen {
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (keyCode == 256) {
-            close();
+            onClose();
             return true;
         }
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
     @Override
-    public void close() {
-        if (client != null) client.setScreen(parent);
+    public void onClose() {
+        if (minecraft != null) minecraft.setScreen(parent);
     }
 
     @Override
-    public boolean shouldPause() {
+    public boolean isPauseScreen() {
         return false;
     }
 }

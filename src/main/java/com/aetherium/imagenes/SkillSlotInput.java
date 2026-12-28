@@ -1,8 +1,8 @@
 package com.aetherium.imagenes;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.text.Text;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
 /**
@@ -21,9 +21,9 @@ public final class SkillSlotInput {
             return false;
         }
 
-        MinecraftClient client = MinecraftClient.getInstance();
+        Minecraft client = Minecraft.getInstance();
         // Do not consume number keys in menus, title screens, or without the AETHERIUM server channel.
-        if (client.player == null || client.currentScreen != null
+        if (client.player == null || client.screen != null
                 || !ClientPlayNetworking.canSend(AetheriumCatalogPayload.ID)) {
             return false;
         }
@@ -37,14 +37,14 @@ public final class SkillSlotInput {
         return true;
     }
 
-    public static void tick(MinecraftClient client) {
+    public static void tick(Minecraft client) {
         if (client.player == null) {
             pendingSlot = 0;
             skillGestureActive = false;
             return;
         }
 
-        long window = client.getWindow().getHandle();
+        long window = client.getWindow().getWindow();
         if (GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_LEFT) != GLFW.GLFW_PRESS) {
             skillGestureActive = false;
         }
@@ -53,15 +53,15 @@ public final class SkillSlotInput {
         if (slot == 0) return;
         pendingSlot = 0;
 
-        if (client.currentScreen != null) {
+        if (client.screen != null) {
             skillGestureActive = false;
             return;
         }
 
-        if (client.getNetworkHandler() != null && ClientPlayNetworking.canSend(AetheriumCatalogPayload.ID)) {
+        if (client.getConnection() != null && ClientPlayNetworking.canSend(AetheriumCatalogPayload.ID)) {
             ClientPlayNetworking.send(new AetheriumCatalogPayload("skillbar.cast:" + slot));
         } else {
-            client.player.sendMessage(Text.literal("AETHERIUM: no hay conexión para usar la habilidad."), true);
+            client.player.displayClientMessage(Component.literal("AETHERIUM: no hay conexión para usar la habilidad."), true);
         }
     }
 

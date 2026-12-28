@@ -1,20 +1,20 @@
 package com.aetherium.imagenes;
 
-import net.minecraft.network.RegistryByteBuf;
-import net.minecraft.network.codec.PacketCodec;
-import net.minecraft.network.codec.PacketCodecs;
-import net.minecraft.network.packet.CustomPayload;
-import net.minecraft.util.Identifier;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
 
 /** UTF-8 JSON payload shared by catalog requests and server responses. */
-public record AetheriumCatalogPayload(String json) implements CustomPayload {
-    public static final Id<AetheriumCatalogPayload> ID =
-            new Id<>(Identifier.of("aetherium", "data"));
-    public static final PacketCodec<RegistryByteBuf, AetheriumCatalogPayload> CODEC =
-            PacketCodec.tuple(PacketCodecs.STRING, AetheriumCatalogPayload::json, AetheriumCatalogPayload::new);
+public record AetheriumCatalogPayload(String json) implements CustomPacketPayload {
+    public static final Type<AetheriumCatalogPayload> ID =
+            new Type<>(ResourceLocation.fromNamespaceAndPath("aetherium", "data"));
+    public static final StreamCodec<RegistryFriendlyByteBuf, AetheriumCatalogPayload> CODEC =
+            StreamCodec.composite(ByteBufCodecs.STRING_UTF8, AetheriumCatalogPayload::json, AetheriumCatalogPayload::new);
 
     @Override
-    public Id<? extends CustomPayload> getId() {
+    public Type<? extends CustomPacketPayload> type() {
         return ID;
     }
 }

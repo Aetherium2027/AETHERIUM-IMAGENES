@@ -1,18 +1,17 @@
 package com.aetherium.imagenes;
 
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.font.TextRenderer;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.text.Text;
-
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
 import java.lang.reflect.Method;
 
 /** Optional bridge to AETHERIUM-PACK. The image module remains usable without it. */
 public final class AetheriumPackAdapter {
-    private static final Method PANEL = find("panel", DrawContext.class,
+    private static final Method PANEL = find("panel", GuiGraphics.class,
             int.class, int.class, int.class, int.class);
-    private static final Method BUTTON = find("button", DrawContext.class, TextRenderer.class,
-            int.class, int.class, int.class, int.class, Text.class, boolean.class, boolean.class, int.class, int.class);
+    private static final Method BUTTON = find("button", GuiGraphics.class, Font.class,
+            int.class, int.class, int.class, int.class, Component.class, boolean.class, boolean.class, int.class, int.class);
 
     private AetheriumPackAdapter() { }
 
@@ -26,7 +25,7 @@ public final class AetheriumPackAdapter {
         }
     }
 
-    public static boolean tryPanel(DrawContext context, int x, int y, int width, int height) {
+    public static boolean tryPanel(GuiGraphics context, int x, int y, int width, int height) {
         if (PANEL == null) return false;
         try {
             PANEL.invoke(null, context, x, y, width, height);
@@ -36,8 +35,8 @@ public final class AetheriumPackAdapter {
         }
     }
 
-    public static boolean tryButton(DrawContext context, TextRenderer textRenderer,
-                                    int x, int y, int width, int height, Text label,
+    public static boolean tryButton(GuiGraphics context, Font textRenderer,
+                                    int x, int y, int width, int height, Component label,
                                     boolean selected, boolean enabled, int mouseX, int mouseY) {
         if (BUTTON == null) return false;
         try {

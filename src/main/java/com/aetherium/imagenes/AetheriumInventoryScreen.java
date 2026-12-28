@@ -1,12 +1,11 @@
 package com.aetherium.imagenes;
 
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.ingame.InventoryScreen;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
-import net.minecraft.screen.slot.Slot;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 
 /**
  * AETHERIUM player inventory skin. It deliberately extends the real vanilla
@@ -18,21 +17,21 @@ public final class AetheriumInventoryScreen extends InventoryScreen {
     private static final int MUTED = 0xFFC7C0D8;
     private static final String[] NAV = {"RAZAS", "CLASES", "HABILIDADES", "MISIONES", "FACCIONES", "MUNDO", "PERFIL"};
     private static final String[] SECTIONS = {"Razas", "Clases", "Habilidades", "Misiones", "Facciones", "Mundo", "Perfil"};
-    private final net.minecraft.client.gui.screen.Screen parent;
+    private final net.minecraft.client.gui.screens.Screen parent;
 
-    public AetheriumInventoryScreen(net.minecraft.client.gui.screen.Screen parent) {
+    public AetheriumInventoryScreen(net.minecraft.client.gui.screens.Screen parent) {
         super(requirePlayer());
         this.parent = parent;
     }
 
-    private static PlayerEntity requirePlayer() {
-        PlayerEntity player = MinecraftClient.getInstance().player;
+    private static Player requirePlayer() {
+        Player player = Minecraft.getInstance().player;
         if (player == null) throw new IllegalStateException("AETHERIUM inventory requires an active player");
         return player;
     }
 
     @Override
-    public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
+    public void renderBackground(GuiGraphics context, int mouseX, int mouseY, float delta) {
         context.fillGradient(0, 0, width, height, 0xFF19172D, 0xFF080A14);
         for (int i = 0; i < 56; i++) {
             int px = Math.floorMod(i * 197 + 43, Math.max(1, width));
@@ -41,32 +40,32 @@ public final class AetheriumInventoryScreen extends InventoryScreen {
         }
         context.fill(0, 0, width, 58, 0xF20E1020);
         context.fill(0, 57, width, 59, GOLD);
-        context.drawTextWithShadow(textRenderer, Text.literal("✦ AETHERIUM"), 22, 18, GOLD);
-        context.drawTextWithShadow(textRenderer, Text.literal("NEXUS DEL JUGADOR  •  INVENTARIO"), 22, 36, MUTED);
+        context.drawString(font, Component.literal("✦ AETHERIUM"), 22, 18, GOLD);
+        context.drawString(font, Component.literal("NEXUS DEL JUGADOR  •  INVENTARIO"), 22, 36, MUTED);
 
         // Decorative side panels stay outside the real inventory slot area.
         int sideW = Math.max(110, Math.min(190, (width - 260) / 2));
         if (width > 520) {
             drawPanel(context, 20, 112, sideW, Math.max(150, height - 150));
             drawPanel(context, width - sideW - 20, 112, sideW, Math.max(150, height - 150));
-            context.drawTextWithShadow(textRenderer, Text.literal("EQUIPAMIENTO"), 34, 128, GOLD);
-            context.drawTextWithShadow(textRenderer, Text.literal("Armadura y objetos"), 34, 146, MUTED);
-            context.drawTextWithShadow(textRenderer, Text.literal("PERSONAJE"), width - sideW + 2, 128, GOLD);
-            context.drawTextWithShadow(textRenderer, Text.literal("Vista del viajero"), width - sideW + 2, 146, MUTED);
-            if (client != null && client.player != null) {
-                String playerName = client.player.getName().getString();
-                context.drawTextWithShadow(textRenderer,
-                        Text.literal(textRenderer.trimToWidth(playerName, sideW - 26)),
+            context.drawString(font, Component.literal("EQUIPAMIENTO"), 34, 128, GOLD);
+            context.drawString(font, Component.literal("Armadura y objetos"), 34, 146, MUTED);
+            context.drawString(font, Component.literal("PERSONAJE"), width - sideW + 2, 128, GOLD);
+            context.drawString(font, Component.literal("Vista del viajero"), width - sideW + 2, 146, MUTED);
+            if (minecraft != null && minecraft.player != null) {
+                String playerName = minecraft.player.getName().getString();
+                context.drawString(font,
+                        Component.literal(font.plainSubstrByWidth(playerName, sideW - 26)),
                         width - sideW + 2, 170, 0xFFF0EAF7);
             }
-            context.drawTextWithShadow(textRenderer, Text.literal("Los espacios centrales"), 34, 176, MUTED);
-            context.drawTextWithShadow(textRenderer, Text.literal("son tu inventario real."), 34, 189, MUTED);
+            context.drawString(font, Component.literal("Los espacios centrales"), 34, 176, MUTED);
+            context.drawString(font, Component.literal("son tu inventario real."), 34, 189, MUTED);
         }
         context.fill(0, height - 28, width, height, 0xF20E1020);
-        context.drawTextWithShadow(textRenderer, Text.literal("Arrastra los objetos para moverlos · E o ESC para cerrar"), 20, height - 18, MUTED);
+        context.drawString(font, Component.literal("Arrastra los objetos para moverlos · E o ESC para cerrar"), 20, height - 18, MUTED);
     }
 
-    private void drawPanel(DrawContext context, int x, int y, int w, int h) {
+    private void drawPanel(GuiGraphics context, int x, int y, int w, int h) {
         context.fill(x, y, x + w, y + h, 0xD9151728);
         context.fill(x, y, x + w, y + 2, 0xFF806C55);
         context.fill(x, y + h - 2, x + w, y + h, 0xFF806C55);
@@ -75,14 +74,14 @@ public final class AetheriumInventoryScreen extends InventoryScreen {
     }
 
     @Override
-    protected void drawBackground(DrawContext context, float delta, int mouseX, int mouseY) {
-        super.drawBackground(context, delta, mouseX, mouseY);
+    protected void renderBg(GuiGraphics context, float delta, int mouseX, int mouseY) {
+        super.renderBg(context, delta, mouseX, mouseY);
         // Replace the vanilla slot wells with opaque AETHERIUM wells before
         // HandledScreen renders the actual item stacks and drag previews.
-        for (Slot slot : handler.slots) {
-            if (!slot.isEnabled()) continue;
-            int sx = x + slot.x;
-            int sy = y + slot.y;
+        for (Slot slot : menu.slots) {
+            if (!slot.isActive()) continue;
+            int sx = leftPos + slot.x;
+            int sy = topPos + slot.y;
             context.fill(sx, sy, sx + 16, sy + 16, 0xF018192B);
             context.fill(sx, sy, sx + 16, sy + 1, 0xFF8E795D);
             context.fill(sx, sy + 15, sx + 16, sy + 16, 0xFF8E795D);
@@ -90,12 +89,12 @@ public final class AetheriumInventoryScreen extends InventoryScreen {
             context.fill(sx + 15, sy, sx + 16, sy + 16, 0xFF8E795D);
         }
         // Ornamental frame around the native player/inventory workspace.
-        context.drawBorder(x - 10, y - 10, backgroundWidth + 20, backgroundHeight + 20, GOLD);
-        context.fill(x - 8, y - 8, x + backgroundWidth + 8, y - 7, 0x887E79B8);
+        context.renderOutline(leftPos - 10, topPos - 10, imageWidth + 20, imageHeight + 20, GOLD);
+        context.fill(leftPos - 8, topPos - 8, leftPos + imageWidth + 8, topPos - 7, 0x887E79B8);
     }
 
     @Override
-    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+    public void render(GuiGraphics context, int mouseX, int mouseY, float delta) {
         super.render(context, mouseX, mouseY, delta);
         int count = NAV.length;
         int gap = 7;
@@ -120,7 +119,7 @@ public final class AetheriumInventoryScreen extends InventoryScreen {
         }
     }
 
-    private void drawNavButton(DrawContext context, int x, int y, int w, int h,
+    private void drawNavButton(GuiGraphics context, int x, int y, int w, int h,
                                String label, int mouseX, int mouseY) {
         boolean hover = mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h;
         context.fill(x, y, x + w, y + h, hover ? 0xFF40334E : 0xE91C1B30);
@@ -129,7 +128,7 @@ public final class AetheriumInventoryScreen extends InventoryScreen {
         context.fill(x, y + h - 1, x + w, y + h, edge);
         context.fill(x, y, x + 1, y + h, edge);
         context.fill(x + w - 1, y, x + w, y + h, edge);
-        context.drawCenteredTextWithShadow(textRenderer, label, x + w / 2, y + h / 2 - 4,
+        context.drawCenteredString(font, label, x + w / 2, y + h / 2 - 4,
                 hover ? GOLD : 0xFFF0EAF7);
     }
 
@@ -167,7 +166,7 @@ public final class AetheriumInventoryScreen extends InventoryScreen {
     }
 
     private void openSection(int index) {
-        if (client != null) client.setScreen(new AetheriumFullScreen(this, SECTIONS[index]));
+        if (minecraft != null) minecraft.setScreen(new AetheriumFullScreen(this, SECTIONS[index]));
     }
 
     private boolean inside(double mx, double my, int x, int y, int w, int h) {
@@ -175,12 +174,12 @@ public final class AetheriumInventoryScreen extends InventoryScreen {
     }
 
     @Override
-    public void close() {
-        if (client != null) client.setScreen(parent);
+    public void onClose() {
+        if (minecraft != null) minecraft.setScreen(parent);
     }
 
     @Override
-    public boolean shouldPause() {
+    public boolean isPauseScreen() {
         return false;
     }
 }
