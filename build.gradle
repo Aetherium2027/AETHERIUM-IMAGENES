@@ -12,10 +12,7 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
     annotationProcessor "org.spongepowered:mixin:0.8.5:processor"
 }
-loom {
-    useLegacyMixinAp = true
-    mixin { defaultRefmapName = "aetherium_imagenes-refmap.json" }
-}
+loom { mixin { useLegacyMixinAp = true; defaultRefmapName = "aetherium_imagenes-refmap.json" } }
 processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand(version: project.version) } }
 java { toolchain { languageVersion = JavaLanguageVersion.of(25) }; withSourcesJar() }
 
