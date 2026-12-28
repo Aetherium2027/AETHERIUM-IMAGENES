@@ -1,3 +1,5 @@
+> **Estado de migración 26.4.1:** port de API cliente pendiente. La compilación actual falla por cambios en GUI, input y networking; no instalar ni fusionar esta rama todavía. Detalles en `.migration/porting-blockers.md`.
+
 # AETHERIUM IMAGENES — Asset & Menu Catalog
 
 Mod Fabric cliente 26.4.1 / Java 25 para el catálogo visual: iconos originales, retratos estilo Minecraft, layouts JSON y animaciones.
